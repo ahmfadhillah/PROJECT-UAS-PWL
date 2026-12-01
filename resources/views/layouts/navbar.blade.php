@@ -1,0 +1,87 @@
+<header class="w-full bg-[#FBF9FC]/95 backdrop-blur-sm sticky top-0 z-30">
+    <div class="navbar w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-2.5 lg:py-3 min-h-0">
+        {{-- Brand Logo --}}
+        <div class="navbar-start">
+            <a href="{{ url('/') }}" class="flex items-center gap-2 focus:outline-none">
+                <img
+                    src="{{ asset('images/logo-coco.png') }}"
+                    alt="Coco Petshop Kediri"
+                    class="h-9 sm:h-10 lg:h-11 w-auto object-contain"
+                >
+            </a>
+        </div>
+
+        {{-- Desktop Navigation --}}
+        <div class="navbar-center hidden lg:flex">
+            <ul class="flex items-center gap-10 text-sm sm:text-[15px] font-medium text-[#6A5A56]">
+                <li>
+                    <a
+                        href="{{ url('/') }}"
+                        class="relative inline-block py-1 font-semibold text-[#3B2D2A] after:content-[''] after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-1.5 after:w-1.5 after:h-1.5 after:rounded-full after:bg-[#C8A2C9]"
+                    >
+                        Beranda
+                    </a>
+                </li>
+                <li>
+                    <a href="#katalog" class="py-1 hover:text-[#3B2D2A] transition-colors">
+                        Katalog Produk
+                    </a>
+                </li>
+                <li>
+                    <a href="#layanan" class="py-1 hover:text-[#3B2D2A] transition-colors">
+                        Layanan
+                    </a>
+                </li>
+                <li>
+                    <a href="#kontak" class="py-1 hover:text-[#3B2D2A] transition-colors">
+                        Kontak
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        {{-- Auth Actions & Mobile Hamburger (DaisyUI Dropdown) --}}
+        <div class="navbar-end gap-2">
+            <a
+                href="#masuk"
+                class="btn btn-ghost btn-sm sm:btn-md rounded-full text-sm font-semibold text-[#3B2D2A] hover:bg-[#F1E6F2]"
+            >
+                Masuk
+            </a>
+            <a
+                href="#daftar"
+                class="hidden sm:inline-flex btn btn-sm sm:btn-md rounded-full border-none bg-[#8E6196] hover:bg-[#7A5082] text-white px-5 text-sm font-semibold"
+            >
+                Daftar
+            </a>
+
+            {{-- Mobile Menu Button --}}
+            <div class="dropdown dropdown-end lg:hidden">
+                <div
+                    tabindex="0"
+                    role="button"
+                    aria-label="Buka menu navigasi"
+                    class="btn btn-ghost btn-square rounded-xl border border-[#E5D4E7] text-[#3B2D2A] hover:bg-[#F1E6F2]"
+                >
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </div>
+                <ul
+                    tabindex="0"
+                    class="menu menu-sm dropdown-content bg-white border border-[#EFE3F0] rounded-2xl z-40 mt-3 w-56 p-3 shadow-lg text-[#3B2D2A] gap-1"
+                >
+                    <li><a href="{{ url('/') }}" class="font-semibold bg-[#F1E6F2]/70 rounded-xl">Beranda</a></li>
+                    <li><a href="#katalog" class="rounded-xl hover:bg-[#F1E6F2]/60">Katalog Produk</a></li>
+                    <li><a href="#layanan" class="rounded-xl hover:bg-[#F1E6F2]/60">Layanan</a></li>
+                    <li><a href="#kontak" class="rounded-xl hover:bg-[#F1E6F2]/60">Kontak</a></li>
+                    <li class="pt-2 mt-1 border-t border-[#EFE3F0]">
+                        <a href="#daftar" class="btn btn-sm rounded-full border-none bg-[#8E6196] text-white justify-center">
+                            Daftar Akun
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</header>

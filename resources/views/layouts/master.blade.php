@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <link rel="stylesheet" href="{{ asset('style.css') }}">
-    <title>@yield('title')</title>
+    <title>@yield('title', 'Coco Petshop Kediri')</title>
 </head>
 
-<body>
+<body class="bg-[#FBF9FC] text-[#3B2D2A] min-h-screen antialiased">
     @include('layouts.navbar')
-    <div class="container mt-4">
+    <main>
         @yield('content')
-    </div>
+    </main>
 </body>
 
 </html>
