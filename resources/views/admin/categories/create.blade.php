@@ -14,7 +14,7 @@
         @enderror
 
         <div class="mt-6 flex gap-3">
-            <button class="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Simpan</button>
+            <button class="btn btn-primary">Simpan</button>
             <a href="{{ route('admin.categories.index') }}" class="px-4 py-2 text-gray-600">Batal</a>
         </div>
     </form>

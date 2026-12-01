@@ -13,7 +13,7 @@
             @endforeach
         </div>
         <a href="{{ route('admin.services.create') }}"
-           class="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">+ Tambah Layanan</a>
+           class="btn btn-primary">+ Tambah Layanan</a>
     </div>
 
     <div class="overflow-hidden rounded-xl bg-white shadow-sm">
@@ -47,7 +47,7 @@
                                   class="ml-3 inline" onsubmit="return confirm('Hapus layanan ini?')">
                                 @csrf
                                 @method('DELETE')
-                                <button class="text-red-600 hover:underline">Hapus</button>
+                                <button class="btn btn-primary">Hapus</button>
                             </form>
                         </td>
                     </tr>

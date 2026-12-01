@@ -1,5 +1,30 @@
 @import 'tailwindcss';
 @plugin "daisyui";
+@plugin "daisyui/theme" {
+    name: "coco";
+    default: true;
+    color-scheme: light;
+
+    --color-primary: #fbb003;
+    --color-primary-content: #4a2f00;
+    --color-secondary: #b98bc0;
+    --color-secondary-content: #ffffff;
+    --color-accent: #f0963a;
+    --color-accent-content: #ffffff;
+    --color-neutral: #5b3a66;
+    --color-neutral-content: #f6ecf8;
+    --color-base-100: #ffffff;
+    --color-base-200: #f6eef8;
+    --color-base-300: #e7d6ea;
+    --color-base-content: #3b2a40;
+    --color-info: #4aa3df;
+    --color-success: #3bb273;
+    --color-warning: #f59e0b;
+    --color-error: #e5484d;
+
+    --radius-box: 1rem;
+    --radius-field: 0.75rem;
+}
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

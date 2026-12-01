@@ -4,8 +4,7 @@
 
 @section('content')
     <div class="mb-4 flex justify-end">
-        <a href="{{ route('admin.categories.create') }}"
-           class="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">+ Tambah Kategori</a>
+        <a href="{{ route('admin.categories.create') }}" class="btn btn-primary">+ Tambah Kategori</a>
     </div>
 
     <div class="overflow-hidden rounded-xl bg-white shadow-sm">

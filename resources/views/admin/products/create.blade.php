@@ -9,7 +9,7 @@
         @include('admin.products._form', ['product' => null])
 
         <div class="flex gap-3 pt-2">
-            <button class="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Simpan</button>
+            <button class="btn btn-primary">Simpan</button>
             <a href="{{ route('admin.products.index') }}" class="px-4 py-2 text-gray-600">Batal</a>
         </div>
     </form>

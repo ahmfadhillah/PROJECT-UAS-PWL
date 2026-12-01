@@ -10,7 +10,7 @@
         @include('admin.services._form')
 
         <div class="flex gap-3 pt-2">
-            <button class="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Perbarui</button>
+            <button class="btn btn-primary">Perbarui</button>
             <a href="{{ route('admin.services.index') }}" class="px-4 py-2 text-gray-600">Batal</a>
         </div>
     </form>
