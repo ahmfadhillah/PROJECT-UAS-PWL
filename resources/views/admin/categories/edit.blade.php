@@ -3,24 +3,28 @@
 @section('title', 'Edit Kategori')
 
 @section('content')
-    <form action="{{ route('admin.categories.update', $category) }}" method="POST"
-          class="card max-w-lg bg-base-100 shadow-sm">
-        @csrf
-        @method('PUT')
-        <div class="card-body">
+    <div class="max-w-3xl rounded-box bg-base-100 p-8 shadow-sm">
+        <h2 class="mb-1 text-3xl font-bold text-neutral">Edit Kategori</h2>
+        <p class="mb-6 text-lg opacity-70">Ubah nama kategori produk.</p>
+
+        <form action="{{ route('admin.categories.update', $category) }}" method="POST">
+            @csrf
+            @method('PUT')
+
             <label class="form-control w-full">
-                <span class="label-text mb-1 font-medium">Nama Kategori</span>
+                <span class="mb-2 block text-lg font-semibold">Nama Kategori</span>
                 <input type="text" name="name" value="{{ old('name', $category->name) }}"
-                       class="input input-bordered w-full @error('name') input-error @enderror">
+                       class="input input-bordered input-lg w-full text-lg @error('name') input-error @enderror"
+                       autofocus required>
                 @error('name')
-                    <span class="mt-1 text-sm text-error">{{ $message }}</span>
+                    <span class="mt-2 block text-base text-error">{{ $message }}</span>
                 @enderror
             </label>
 
-            <div class="card-actions mt-4">
-                <button class="btn btn-primary">Perbarui</button>
-                <a href="{{ route('admin.categories.index') }}" class="btn btn-ghost">Batal</a>
+            <div class="mt-8 flex items-center gap-3">
+                <button type="submit" class="btn btn-primary btn-lg px-8">Simpan Perubahan</button>
+                <a href="{{ route('admin.categories.index') }}" class="btn btn-ghost btn-lg">Batal</a>
             </div>
-        </div>
-    </form>
+        </form>
+    </div>
 @endsection
