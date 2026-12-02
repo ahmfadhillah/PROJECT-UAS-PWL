@@ -4,18 +4,22 @@
 
 @section('content')
     <form action="{{ route('admin.categories.store') }}" method="POST"
-          class="max-w-lg rounded-xl bg-white p-6 shadow-sm">
+          class="card max-w-lg bg-base-100 shadow-sm">
         @csrf
-        <label class="block text-sm font-medium">Nama Kategori</label>
-        <input type="text" name="name" value="{{ old('name') }}"
-               class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2">
-        @error('name')
-            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-        @enderror
+        <div class="card-body">
+            <label class="form-control w-full">
+                <span class="label-text mb-1 font-medium">Nama Kategori</span>
+                <input type="text" name="name" value="{{ old('name') }}"
+                       class="input input-bordered w-full @error('name') input-error @enderror">
+                @error('name')
+                    <span class="mt-1 text-sm text-error">{{ $message }}</span>
+                @enderror
+            </label>
 
-        <div class="mt-6 flex gap-3">
-            <button class="btn btn-primary">Simpan</button>
-            <a href="{{ route('admin.categories.index') }}" class="px-4 py-2 text-gray-600">Batal</a>
+            <div class="card-actions mt-4">
+                <button class="btn btn-primary">Simpan</button>
+                <a href="{{ route('admin.categories.index') }}" class="btn btn-ghost">Batal</a>
+            </div>
         </div>
     </form>
 @endsection

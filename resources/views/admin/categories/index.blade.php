@@ -7,34 +7,33 @@
         <a href="{{ route('admin.categories.create') }}" class="btn btn-primary">+ Tambah Kategori</a>
     </div>
 
-    <div class="overflow-hidden rounded-xl bg-white shadow-sm">
-        <table class="w-full text-left text-sm">
-            <thead class="bg-gray-50 text-gray-500">
-                <tr>
-                    <th class="px-6 py-3">Nama</th>
-                    <th class="px-6 py-3">Slug</th>
-                    <th class="px-6 py-3 text-right">Aksi</th>
+    <div class="overflow-x-auto rounded-box bg-base-100 shadow-sm">
+        <table class="table">
+            <thead>
+                <tr class="bg-base-300/50">
+                    <th>Nama</th>
+                    <th>Slug</th>
+                    <th class="text-right">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-200">
+            <tbody>
                 @forelse ($categories as $category)
-                    <tr>
-                        <td class="px-6 py-3">{{ $category->name }}</td>
-                        <td class="px-6 py-3 text-gray-500">{{ $category->slug }}</td>
-                        <td class="px-6 py-3 text-right">
-                            <a href="{{ route('admin.categories.edit', $category) }}"
-                               class="text-blue-600 hover:underline">Edit</a>
+                    <tr class="hover:bg-base-200">
+                        <td class="font-medium">{{ $category->name }}</td>
+                        <td><span class="badge badge-ghost">{{ $category->slug }}</span></td>
+                        <td class="text-right">
+                            <a href="{{ route('admin.categories.edit', $category) }}" class="btn btn-sm btn-ghost">Edit</a>
                             <form action="{{ route('admin.categories.destroy', $category) }}" method="POST"
-                                  class="ml-3 inline" onsubmit="return confirm('Hapus kategori ini?')">
+                                  class="inline" onsubmit="return confirm('Hapus kategori ini?')">
                                 @csrf
                                 @method('DELETE')
-                                <button class="text-red-600 hover:underline">Hapus</button>
+                                <button class="btn btn-sm btn-error btn-outline">Hapus</button>
                             </form>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="3" class="px-6 py-8 text-center text-gray-400">Belum ada kategori.</td>
+                        <td colspan="3" class="py-8 text-center opacity-50">Belum ada kategori.</td>
                     </tr>
                 @endforelse
             </tbody>
