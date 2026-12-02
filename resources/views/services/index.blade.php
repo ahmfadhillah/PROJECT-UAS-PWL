@@ -16,7 +16,7 @@ $label = 'block text-sm font-semibold text-[#5b3a78]';
 
 <main class="mx-auto max-w-6xl px-8 py-10">
     <h1 class="text-4xl font-bold text-[#7b4a9e]">Layanan Kami</h1>
-    <p class="mt-2 text-[#7a6a8a]">Pilih perawatan yang sesuai untuk sahabat kesayangan Anda.</p>
+    <p class="mt-2 text-[#7a6a8a]">Pilih perawatan yang sesuai untuk peliharaan kesayangan Anda.</p>
 
     <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ($services as $service)
