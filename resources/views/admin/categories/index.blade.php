@@ -21,7 +21,8 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th class="w-1/2">Nama</th>
+                    <th class="w-16">No</th>
+                    <th class="w-2/5">Nama</th>
                     <th class="w-1/4">Jumlah Produk</th>
                     <th class="w-1/4">Aksi</th>
                 </tr>
@@ -29,6 +30,7 @@
             <tbody>
                 @forelse ($categories as $category)
                     <tr class="hover:bg-base-200">
+                        <td class="opacity-60">{{ $loop->iteration }}</td>
                         <td class="font-medium">{{ $category->name }}</td>
                         <td>
                             <span class="badge badge-secondary badge-lg">{{ $category->products_count }} produk</span>
@@ -47,7 +49,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="3" class="py-8 text-center opacity-50">Belum ada kategori.</td>
+                        <td colspan="4" class="py-8 text-center opacity-50">Belum ada kategori.</td>
                     </tr>
                 @endforelse
             </tbody>
