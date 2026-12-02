@@ -3,21 +3,18 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Service extends Model
 {
-    public const TYPES = [
-        'grooming' => 'Grooming',
-        'vet'      => 'Dokter Hewan',
-        'hotel'    => 'Pet Hotel',
+    protected $fillable = [
+        'type', 'icon', 'name', 'description', 'price_note', 'price', 'is_active', 'sort_order',
     ];
-
-    protected $fillable = ['type', 'name', 'description', 'price', 'is_active'];
 
     protected $casts = ['is_active' => 'boolean'];
 
-    public function typeLabel(): string
+    public function options(): HasMany
     {
-        return self::TYPES[$this->type] ?? $this->type;
+        return $this->hasMany(ServiceOption::class)->orderBy('id');
     }
 }

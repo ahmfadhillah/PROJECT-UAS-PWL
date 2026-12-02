@@ -10,17 +10,19 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-{
-    Schema::create('services', function (Blueprint $table) {
-        $table->id();
-        $table->enum('type', ['grooming', 'vet', 'hotel']);
-        $table->string('name');
-        $table->text('description')->nullable();
-        $table->unsignedInteger('price');
-        $table->boolean('is_active')->default(true);
-        $table->timestamps();
-    });
-}
+    {
+        Schema::create('services', function (Blueprint $table) {
+            $table->id();
+            $table->enum('type', ['grooming', 'vet', 'hotel']);
+            $table->string('name');
+            $table->text('description')->nullable();
+            $table->unsignedInteger('price');
+            $table->string('price_note')->default('Mulai dari');
+            $table->string('icon')->nullable();
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
+        });
+    }
 
     /**
      * Reverse the migrations.
