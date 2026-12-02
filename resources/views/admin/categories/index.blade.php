@@ -21,9 +21,9 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th>Nama</th>
-                    <th>Jumlah Produk</th>
-                    <th class="text-right">Aksi</th>
+                    <th class="w-1/2">Nama</th>
+                    <th class="w-1/4">Jumlah Produk</th>
+                    <th class="w-1/4">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -34,7 +34,7 @@
                             <span class="badge badge-secondary badge-lg">{{ $category->products_count }} produk</span>
                         </td>
                         <td>
-                            <div class="flex items-center justify-end gap-2">
+                            <div class="flex items-center justify-start gap-2">
                                 <a href="{{ route('admin.categories.edit', $category) }}" class="btn btn-sm btn-ghost">Edit</a>
                                 <form action="{{ route('admin.categories.destroy', $category) }}" method="POST"
                                       onsubmit="event.preventDefault(); konfirmasiHapus(this, @js($category->name))">

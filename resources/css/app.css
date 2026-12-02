@@ -82,3 +82,43 @@
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgb(251 176 3 / 0.4);
 }
+
+/* Tabel Produk: huruf dan jarak lebih kecil, supaya muat banyak baris */
+.table.tabel-produk {
+    font-size: 0.95rem;
+}
+
+.table.tabel-produk thead th {
+    font-size: 1rem;
+}
+
+.table.tabel-produk td,
+.table.tabel-produk th {
+    padding: 0.75rem 1rem;
+}
+
+.table.tabel-produk .btn {
+    font-size: 0.875rem;
+    height: 2rem;
+    padding-inline: 0.8rem;
+}
+
+.table.tabel-produk .badge {
+    font-size: 0.85rem;
+    height: 1.75rem;
+    padding-inline: 0.7rem;
+}
+
+/* Garis tabel: semua sel punya batas supaya terlihat seperti tabel */
+.table {
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    border: 1px solid color-mix(in srgb, var(--color-neutral) 18%, transparent);
+}
+
+.table thead th {
+    border-color: color-mix(in srgb, var(--color-neutral-content) 25%, transparent);
+}

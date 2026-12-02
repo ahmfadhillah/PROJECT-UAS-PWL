@@ -3,57 +3,73 @@
 @section('title', 'Produk')
 
 @section('content')
-    <div class="mb-4 flex justify-end">
-        <a href="{{ route('admin.products.create') }}"
-           class="btn btn-primary">+ Tambah Produk</a>
+    <div class="mb-5 flex items-center justify-between">
+        <div>
+            <h2 class="text-4xl font-bold text-neutral">Daftar Produk</h2>
+            <p class="mt-1 text-xl opacity-70">{{ $products->count() }} produk</p>
+        </div>
+
+        <a href="{{ route('admin.products.create') }}" class="btn btn-primary btn-lg gap-2 shadow-md">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            Tambah Produk
+        </a>
     </div>
 
-    <div class="overflow-hidden rounded-xl bg-white shadow-sm">
-        <table class="w-full text-left text-sm">
-            <thead class="bg-gray-50 text-gray-500">
+    <div class="overflow-x-auto rounded-box bg-base-100 shadow-sm">
+        <table class="table tabel-produk">
+            <thead>
                 <tr>
-                    <th class="px-6 py-3">Gambar</th>
-                    <th class="px-6 py-3">Nama</th>
-                    <th class="px-6 py-3">Kategori</th>
-                    <th class="px-6 py-3">Harga</th>
-                    <th class="px-6 py-3">Stok</th>
-                    <th class="px-6 py-3 text-right">Aksi</th>
+                    <th class="w-16">No</th>
+                    <th>Gambar</th>
+                    <th>Nama</th>
+                    <th>Kategori</th>
+                    <th>Harga</th>
+                    <th>Stok</th>
+                    <th class="">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-200">
+            <tbody>
                 @forelse ($products as $product)
-                    <tr>
-                        <td class="px-6 py-3">
+                    <tr class="hover:bg-base-200">
+                        <td class="opacity-60">{{ $loop->iteration }}</td>
+                        <td>
                             @if ($product->image)
                                 <img src="{{ asset('storage/' . $product->image) }}"
-                                     class="h-12 w-12 rounded-lg object-cover" alt="{{ $product->name }}">
+                                     class="h-24 w-24 rounded-lg border border-base-300 object-cover" alt="{{ $product->name }}">
                             @else
-                                <div class="h-12 w-12 rounded-lg bg-gray-200"></div>
+                                <div class="h-24 w-24 rounded-lg bg-base-300"></div>
                             @endif
                         </td>
-                        <td class="px-6 py-3 font-medium">{{ $product->name }}</td>
-                        <td class="px-6 py-3 text-gray-500">{{ $product->category->name }}</td>
-                        <td class="px-6 py-3">Rp {{ number_format($product->price, 0, ',', '.') }}</td>
-                        <td class="px-6 py-3">
-                            {{ $product->stock }}
-                            @if ($product->isLowStock())
-                                <span class="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">Stok menipis</span>
-                            @endif
+                        <td class="font-medium">{{ $product->name }}</td>
+                        <td>
+                            <span class="badge badge-secondary">{{ $product->category->name }}</span>
                         </td>
-                        <td class="px-6 py-3 text-right">
-                            <a href="{{ route('admin.products.edit', $product) }}"
-                               class="text-blue-600 hover:underline">Edit</a>
-                            <form action="{{ route('admin.products.destroy', $product) }}" method="POST"
-                                  class="ml-3 inline" onsubmit="return confirm('Hapus produk ini?')">
-                                @csrf
-                                @method('DELETE')
-                                <button class="btn btn-primary">Hapus</button>
-                            </form>
+                        <td>Rp {{ number_format($product->price, 0, ',', '.') }}</td>
+                        <td>
+                            <div class="flex items-center gap-2">
+                                <span>{{ $product->stock }}</span>
+                                @if ($product->isLowStock())
+                                    <span class="badge badge-error font-semibold text-white">Stok menipis</span>
+                                @endif
+                            </div>
+                        </td>
+                        <td>
+                            <div class="flex items-center justify-end gap-2">
+                                <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-sm btn-ghost">Edit</a>
+                                <form action="{{ route('admin.products.destroy', $product) }}" method="POST"
+                                      onsubmit="event.preventDefault(); konfirmasiHapus(this, @js($product->name))">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn btn-sm btn-error btn-outline">Hapus</button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="px-6 py-8 text-center text-gray-400">Belum ada produk.</td>
+                        <td colspan="7" class="py-8 text-center opacity-50">Belum ada produk.</td>
                     </tr>
                 @endforelse
             </tbody>
