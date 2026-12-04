@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
 @import 'tailwindcss';
 @plugin "daisyui";
 @plugin "daisyui/theme" {
@@ -30,7 +31,7 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
@@ -121,4 +122,28 @@
 
 .table thead th {
     border-color: color-mix(in srgb, var(--color-neutral-content) 25%, transparent);
+}
+
+/* Menu sidebar admin: sorotan menu aktif */
+.menu li > a.menu-active {
+    background-color: var(--color-primary);
+    color: var(--color-primary-content);
+    font-weight: 800;
+}
+
+.menu li > a.menu-active svg {
+    color: var(--color-primary-content);
+}
+
+/* Menu sidebar admin: efek saat disentuh kursor */
+.drawer-side .menu li > a:not(.menu-active):hover {
+    background-color: color-mix(in srgb, var(--color-neutral-content) 15%, transparent);
+}
+
+/* Kartu angka dashboard: huruf kecil lebih gelap supaya mudah dibaca */
+.stat-title,
+.stat-desc {
+    color: var(--color-neutral);
+    opacity: 1;
+    font-weight: 600;
 }

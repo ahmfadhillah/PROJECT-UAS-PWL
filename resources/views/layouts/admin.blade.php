@@ -12,41 +12,33 @@
 
         {{-- Konten --}}
         <div class="drawer-content flex flex-col">
-            <div class="navbar bg-base-100 shadow-sm px-6">
+            <div class="navbar bg-base-100 shadow-sm px-6 lg:hidden">
                 <div class="flex-none lg:hidden">
                     <label for="admin-drawer" class="btn btn-square btn-ghost">☰</label>
                 </div>
                 <h1 class="flex-1 text-2xl font-bold">@yield('title')</h1>
-                <div class="flex items-center gap-3">
-                    <span class="text-sm opacity-60">Halo, Admin</span>
-                    <div class="avatar avatar-placeholder">
-                        <div class="bg-primary text-primary-content w-9 rounded-full">
-                            <span class="font-bold">A</span>
-                        </div>
-                    </div>
-                </div>
             </div>
 
             <main class="p-6 lg:p-8">
                 @if (session('success'))
-    <div id="flash-success" role="alert"
-         class="alert alert-success mb-6 text-base shadow-sm transition-opacity duration-500">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-        </svg>
-        <span class="font-medium">{{ session('success') }}</span>
-    </div>
+                    <div id="flash-success" role="alert"
+                         class="alert alert-success mb-6 text-base shadow-sm transition-opacity duration-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        <span class="font-medium">{{ session('success') }}</span>
+                    </div>
 
-    <script>
-        setTimeout(() => {
-            const el = document.getElementById('flash-success');
-            if (el) {
-                el.style.opacity = '0';
-                setTimeout(() => el.remove(), 500);
-            }
-        }, 4000);
-    </script>
-@endif
+                    <script>
+                        setTimeout(() => {
+                            const el = document.getElementById('flash-success');
+                            if (el) {
+                                el.style.opacity = '0';
+                                setTimeout(() => el.remove(), 500);
+                            }
+                        }, 4000);
+                    </script>
+                @endif
 
                 @yield('content')
             </main>
@@ -55,7 +47,7 @@
         {{-- Sidebar --}}
         <div class="drawer-side">
             <label for="admin-drawer" class="drawer-overlay"></label>
-            <aside class="min-h-full w-64 bg-neutral text-neutral-content">
+            <aside class="flex min-h-full w-64 flex-col bg-neutral text-neutral-content">
                 {{-- Logo --}}
                 <a href="{{ route('admin.dashboard') }}" class="flex flex-col items-center gap-2 px-6 py-6 border-b border-neutral-content/20">
                     <img src="{{ asset('images/logo-coco.png') }}" alt="Logo Coco Petshop" class="h-20 w-auto rounded-lg">
@@ -102,41 +94,55 @@
                         </a>
                     </li>
                 </ul>
+
+                {{-- Profil admin (menempel di dasar sidebar) --}}
+                <div class="mt-auto flex items-center gap-3 border-t border-neutral-content/20 px-6 py-5">
+                    <div class="avatar avatar-placeholder">
+                        <div class="bg-primary text-primary-content w-11 rounded-full">
+                            <span class="text-lg font-bold">A</span>
+                        </div>
+                    </div>
+                    <div class="leading-tight">
+                        <p class="font-semibold">Admin</p>
+                        <p class="text-sm opacity-60">Administrator</p>
+                    </div>
+                </div>
             </aside>
         </div>
     </div>
+
     {{-- Modal konfirmasi hapus (dipakai semua halaman admin) --}}
-<dialog id="modal-hapus" class="modal">
-    <div class="modal-box p-8">
-        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-error/10 text-error">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
-            </svg>
+    <dialog id="modal-hapus" class="modal">
+        <div class="modal-box p-8">
+            <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-error/10 text-error">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+                </svg>
+            </div>
+            <h3 class="text-center text-2xl font-bold text-neutral">Hapus data ini?</h3>
+            <p class="mt-2 text-center text-lg opacity-70">
+                <span id="modal-hapus-nama" class="font-semibold"></span> akan dihapus dan tidak bisa dikembalikan.
+            </p>
+            <div class="mt-8 flex justify-center gap-3">
+                <button type="button" class="btn btn-ghost btn-lg" onclick="document.getElementById('modal-hapus').close()">Batal</button>
+                <button type="button" id="modal-hapus-ok" class="btn btn-error btn-lg px-8">Ya, Hapus</button>
+            </div>
         </div>
-        <h3 class="text-center text-2xl font-bold text-neutral">Hapus data ini?</h3>
-        <p class="mt-2 text-center text-lg opacity-70">
-            <span id="modal-hapus-nama" class="font-semibold"></span> akan dihapus dan tidak bisa dikembalikan.
-        </p>
-        <div class="mt-8 flex justify-center gap-3">
-            <button type="button" class="btn btn-ghost btn-lg" onclick="document.getElementById('modal-hapus').close()">Batal</button>
-            <button type="button" id="modal-hapus-ok" class="btn btn-error btn-lg px-8">Ya, Hapus</button>
-        </div>
-    </div>
-    <form method="dialog" class="modal-backdrop"><button>tutup</button></form>
-</dialog>
+        <form method="dialog" class="modal-backdrop"><button>tutup</button></form>
+    </dialog>
 
-<script>
-    let formHapus = null;
+    <script>
+        let formHapus = null;
 
-    function konfirmasiHapus(form, nama) {
-        formHapus = form;
-        document.getElementById('modal-hapus-nama').textContent = nama;
-        document.getElementById('modal-hapus').showModal();
-    }
+        function konfirmasiHapus(form, nama) {
+            formHapus = form;
+            document.getElementById('modal-hapus-nama').textContent = nama;
+            document.getElementById('modal-hapus').showModal();
+        }
 
-    document.getElementById('modal-hapus-ok').addEventListener('click', () => {
-        if (formHapus) formHapus.submit();
-    });
-</script>
+        document.getElementById('modal-hapus-ok').addEventListener('click', () => {
+            if (formHapus) formHapus.submit();
+        });
+    </script>
 </body>
 </html>
