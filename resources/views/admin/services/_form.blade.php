@@ -29,12 +29,39 @@
         @error('description') <p class="mt-2 text-base text-error">{{ $message }}</p> @enderror
     </div>
 
-    <div class="max-w-sm">
-        <label class="mb-2 block text-lg font-semibold">Harga (Rp)</label>
-        <input type="number" name="price" value="{{ old('price', $s?->price) }}"
-               placeholder="50000"
-               class="input input-lg w-full text-lg @error('price') input-error @enderror">
-        @error('price') <p class="mt-2 text-base text-error">{{ $message }}</p> @enderror
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div>
+            <label class="mb-2 block text-lg font-semibold">Harga (Rp)</label>
+            <input type="number" name="price" min="0"
+                   value="{{ old('price', $s ? (int) $s->price : null) }}"
+                   placeholder="50000"
+                   class="input input-lg w-full text-lg @error('price') input-error @enderror">
+            @error('price') <p class="mt-2 text-base text-error">{{ $message }}</p> @enderror
+        </div>
+
+        <div>
+            <label class="mb-2 block text-lg font-semibold">Satuan Harga</label>
+            <input type="text" name="price_unit" list="daftar-satuan"
+                   value="{{ old('price_unit', $s?->price_unit) }}"
+                   placeholder="per sesi"
+                   class="input input-lg w-full text-lg @error('price_unit') input-error @enderror">
+            <datalist id="daftar-satuan">
+                <option value="per sesi">
+                <option value="per malam">
+                <option value="per kunjungan">
+                <option value="per ekor">
+            </datalist>
+            @error('price_unit') <p class="mt-2 text-base text-error">{{ $message }}</p> @enderror
+        </div>
+
+        <div>
+            <label class="mb-2 block text-lg font-semibold">Durasi (menit)</label>
+            <input type="number" name="duration_minutes" min="1"
+                   value="{{ old('duration_minutes', $s?->duration_minutes) }}"
+                   placeholder="60 (boleh kosong)"
+                   class="input input-lg w-full text-lg @error('duration_minutes') input-error @enderror">
+            @error('duration_minutes') <p class="mt-2 text-base text-error">{{ $message }}</p> @enderror
+        </div>
     </div>
 
     <label class="flex cursor-pointer items-center gap-4 rounded-box border border-base-300 p-4">

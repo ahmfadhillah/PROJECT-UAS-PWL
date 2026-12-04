@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Service;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ServiceController extends Controller
 {
@@ -62,10 +63,12 @@ class ServiceController extends Controller
     private function validated(Request $request): array
     {
         return $request->validate([
-            'type'        => 'required|in:grooming,vet,hotel',
-            'name'        => 'required|string|max:150',
-            'description' => 'nullable|string',
-            'price'       => 'required|integer|min:0',
+            'type'             => ['required', Rule::in(array_keys(Service::TYPES))],
+            'name'             => 'required|string|max:255',
+            'price'            => 'required|numeric|min:0',
+            'price_unit'       => 'required|string|max:50',
+            'duration_minutes' => 'nullable|integer|min:1',
+            'description'      => 'nullable|string',
         ]);
     }
 }

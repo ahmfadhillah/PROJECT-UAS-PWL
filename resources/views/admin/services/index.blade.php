@@ -35,6 +35,7 @@
                     <th>Jenis</th>
                     <th>Nama</th>
                     <th>Harga</th>
+                    <th>Durasi</th>
                     <th>Status</th>
                     <th>Aksi</th>
                 </tr>
@@ -47,7 +48,17 @@
                             <span class="badge badge-secondary badge-lg">{{ $service->typeLabel() }}</span>
                         </td>
                         <td class="font-medium">{{ $service->name }}</td>
-                        <td>Rp {{ number_format($service->price, 0, ',', '.') }}</td>
+                        <td>
+                            Rp {{ number_format($service->price, 0, ',', '.') }}
+                            <span class="opacity-60">/ {{ $service->price_unit }}</span>
+                        </td>
+                        <td>
+                            @if ($service->duration_minutes)
+                                {{ $service->duration_minutes }} menit
+                            @else
+                                <span class="opacity-40">-</span>
+                            @endif
+                        </td>
                         <td>
                             @if ($service->is_active)
                                 <span class="badge badge-success badge-lg font-semibold text-white">Aktif</span>
@@ -69,7 +80,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="py-8 text-center opacity-50">Belum ada layanan.</td>
+                        <td colspan="7" class="py-8 text-center opacity-50">Belum ada layanan.</td>
                     </tr>
                 @endforelse
             </tbody>
