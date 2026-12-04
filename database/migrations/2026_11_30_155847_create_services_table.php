@@ -6,25 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
-{
-    Schema::create('services', function (Blueprint $table) {
-        $table->id();
-        $table->enum('type', ['grooming', 'vet', 'hotel']);
-        $table->string('name');
-        $table->text('description')->nullable();
-        $table->unsignedInteger('price');
-        $table->boolean('is_active')->default(true);
-        $table->timestamps();
-    });
-}
+    {
+        Schema::create('services', function (Blueprint $table) {
+            $table->id();
+            $table->enum('type', ['grooming', 'boarding', 'clinic']);
+            $table->string('name');
+            $table->decimal('price', 12, 2);
+            $table->string('price_unit', 50);
+            $table->unsignedInteger('duration_minutes')->nullable();
+            $table->text('description')->nullable();
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
+        });
+    }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('services');
