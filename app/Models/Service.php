@@ -7,8 +7,21 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Service extends Model
 {
+    // Jenis layanan mengikuti migration Fadil: grooming, boarding, clinic
+    public const TYPES = [
+        'grooming' => 'Grooming',
+        'clinic'   => 'Dokter Hewan',
+        'boarding' => 'Pet Hotel',
+    ];
+
     protected $fillable = [
-        'type', 'icon', 'name', 'description', 'price_note', 'price', 'is_active', 'sort_order',
+        'type',
+        'name',
+        'description',
+        'price',
+        'price_unit',
+        'duration_minutes',
+        'is_active',
     ];
 
     protected $casts = ['is_active' => 'boolean'];

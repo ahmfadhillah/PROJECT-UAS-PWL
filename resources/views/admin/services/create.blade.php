@@ -4,13 +4,17 @@
 
 @section('content')
     <form action="{{ route('admin.services.store') }}" method="POST"
-          class="max-w-2xl space-y-4 rounded-xl bg-white p-6 shadow-sm">
+          class="max-w-4xl rounded-box bg-base-100 p-8 shadow-sm">
         @csrf
+
+        <h2 class="mb-1 text-3xl font-bold text-neutral">Layanan Baru</h2>
+        <p class="mb-8 text-lg opacity-70">Isi data layanan Grooming, Dokter Hewan, atau Pet Hotel.</p>
+
         @include('admin.services._form', ['service' => null])
 
-        <div class="flex gap-3 pt-2">
-            <button class="btn btn-primary">Simpan</button>
-            <a href="{{ route('admin.services.index') }}" class="px-4 py-2 text-gray-600">Batal</a>
+        <div class="mt-10 flex items-center gap-3">
+            <button type="submit" class="btn btn-primary btn-lg px-8">Simpan</button>
+            <a href="{{ route('admin.services.index') }}" class="btn btn-ghost btn-lg">Batal</a>
         </div>
     </form>
 @endsection

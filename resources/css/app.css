@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
 @import 'tailwindcss';
 @plugin "daisyui";
 @plugin "daisyui/theme" {
@@ -30,6 +31,119 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Header tabel admin: latar ungu, huruf putih */
+.table thead tr {
+    background-color: var(--color-neutral);
+    color: var(--color-neutral-content);
+}
+
+.table thead th {
+    background-color: var(--color-neutral);
+    color: var(--color-neutral-content);
+    font-weight: 700;
+}
+
+/* Tabel admin: huruf lebih besar */
+.table {
+    font-size: 1.125rem;
+}
+
+.table thead th {
+    font-size: 1.2rem;
+}
+
+.table td,
+.table th {
+    padding: 1.1rem 1.5rem;
+}
+
+.table .btn {
+    font-size: 1rem;
+    height: 2.5rem;
+    padding-inline: 1.1rem;
+}
+
+.table .badge {
+    font-size: 1rem;
+    height: 2rem;
+    padding-inline: 0.8rem;
+}
+
+/* Tombol utama: sedikit efek saat disentuh */
+.btn-primary {
+    font-weight: 700;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgb(251 176 3 / 0.4);
+}
+
+/* Tabel Produk: huruf dan jarak lebih kecil, supaya muat banyak baris */
+.table.tabel-produk {
+    font-size: 0.95rem;
+}
+
+.table.tabel-produk thead th {
+    font-size: 1rem;
+}
+
+.table.tabel-produk td,
+.table.tabel-produk th {
+    padding: 0.75rem 1rem;
+}
+
+.table.tabel-produk .btn {
+    font-size: 0.875rem;
+    height: 2rem;
+    padding-inline: 0.8rem;
+}
+
+.table.tabel-produk .badge {
+    font-size: 0.85rem;
+    height: 1.75rem;
+    padding-inline: 0.7rem;
+}
+
+/* Garis tabel: semua sel punya batas supaya terlihat seperti tabel */
+.table {
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    border: 1px solid color-mix(in srgb, var(--color-neutral) 18%, transparent);
+}
+
+.table thead th {
+    border-color: color-mix(in srgb, var(--color-neutral-content) 25%, transparent);
+}
+
+/* Menu sidebar admin: sorotan menu aktif */
+.menu li > a.menu-active {
+    background-color: var(--color-primary);
+    color: var(--color-primary-content);
+    font-weight: 800;
+}
+
+.menu li > a.menu-active svg {
+    color: var(--color-primary-content);
+}
+
+/* Menu sidebar admin: efek saat disentuh kursor */
+.drawer-side .menu li > a:not(.menu-active):hover {
+    background-color: color-mix(in srgb, var(--color-neutral-content) 15%, transparent);
+}
+
+/* Kartu angka dashboard: huruf kecil lebih gelap supaya mudah dibaca */
+.stat-title,
+.stat-desc {
+    color: var(--color-neutral);
+    opacity: 1;
+    font-weight: 600;
 }
