@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon-cat.png') }}">
     <title>@yield('title', 'Admin') - Coco Petshop</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -97,13 +98,19 @@
                 <div class="mt-auto flex items-center gap-3 border-t border-neutral-content/20 px-6 py-5">
                     <div class="avatar avatar-placeholder">
                         <div class="bg-primary text-primary-content w-11 rounded-full">
-                            <span class="text-lg font-bold">A</span>
+                            <span class="text-lg font-bold">{{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
                         </div>
                     </div>
-                    <div class="leading-tight">
-                        <p class="font-semibold">Admin</p>
+                    <div class="leading-tight min-w-0 flex-1">
+                        <p class="font-semibold truncate">{{ auth()->user()->name }}</p>
                         <p class="text-sm opacity-60">Administrator</p>
                     </div>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="btn btn-ghost btn-sm btn-square" title="Keluar" aria-label="Keluar">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" /></svg>
+                        </button>
+                    </form>
                 </div>
             </aside>
         </div>

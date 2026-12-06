@@ -42,18 +42,39 @@
 
         {{-- Auth Actions & Mobile Hamburger (DaisyUI Dropdown) --}}
         <div class="navbar-end gap-2">
-            <a
-                href="#masuk"
-                class="btn btn-ghost btn-sm sm:btn-md rounded-full text-sm font-semibold text-[#3B2D2A] hover:bg-[#F1E6F2]"
-            >
-                Masuk
-            </a>
-            <a
-                href="#daftar"
-                class="hidden sm:inline-flex btn btn-sm sm:btn-md rounded-full border-none bg-[#8E6196] hover:bg-[#7A5082] text-white px-5 text-sm font-semibold"
-            >
-                Daftar
-            </a>
+            @auth
+                @if (auth()->user()->isAdmin())
+                    <a
+                        href="{{ route('admin.dashboard') }}"
+                        class="btn btn-ghost btn-sm sm:btn-md rounded-full text-sm font-semibold text-[#3B2D2A] hover:bg-[#F1E6F2]"
+                    >
+                        Dashboard
+                    </a>
+                @endif
+                <span class="hidden md:inline text-sm font-semibold text-[#6A5A56] max-w-32 truncate">{{ auth()->user()->name }}</span>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button
+                        type="submit"
+                        class="btn btn-sm sm:btn-md rounded-full border-none bg-[#8E6196] hover:bg-[#7A5082] text-white px-5 text-sm font-semibold"
+                    >
+                        Keluar
+                    </button>
+                </form>
+            @else
+                <a
+                    href="{{ route('login') }}"
+                    class="btn btn-ghost btn-sm sm:btn-md rounded-full text-sm font-semibold text-[#3B2D2A] hover:bg-[#F1E6F2]"
+                >
+                    Masuk
+                </a>
+                <a
+                    href="{{ route('register') }}"
+                    class="hidden sm:inline-flex btn btn-sm sm:btn-md rounded-full border-none bg-[#8E6196] hover:bg-[#7A5082] text-white px-5 text-sm font-semibold"
+                >
+                    Daftar
+                </a>
+            @endauth
 
             {{-- Mobile Menu Button --}}
             <div class="dropdown dropdown-end lg:hidden">
@@ -75,11 +96,13 @@
                     <li><a href="#katalog" class="rounded-xl hover:bg-[#F1E6F2]/60">Katalog Produk</a></li>
                     <li><a href="#layanan" class="rounded-xl hover:bg-[#F1E6F2]/60">Layanan</a></li>
                     <li><a href="#kontak" class="rounded-xl hover:bg-[#F1E6F2]/60">Kontak</a></li>
-                    <li class="pt-2 mt-1 border-t border-[#EFE3F0]">
-                        <a href="#daftar" class="btn btn-sm rounded-full border-none bg-[#8E6196] text-white justify-center">
-                            Daftar Akun
-                        </a>
-                    </li>
+                    @guest
+                        <li class="pt-2 mt-1 border-t border-[#EFE3F0]">
+                            <a href="{{ route('register') }}" class="btn btn-sm rounded-full border-none bg-[#8E6196] text-white justify-center">
+                                Daftar Akun
+                            </a>
+                        </li>
+                    @endguest
                 </ul>
             </div>
         </div>
