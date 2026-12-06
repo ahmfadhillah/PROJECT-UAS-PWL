@@ -79,7 +79,26 @@ class ProductController extends Controller
             'price'       => 'required|integer|min:0',
             'stock'       => 'required|integer|min:0',
             'min_stock'   => 'required|integer|min:0',
+            // Maksimal 2 MB (2048 KB), sesuai permintaan dosen
             'image'       => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ], [
+            'category_id.required' => 'Kategori wajib dipilih.',
+            'category_id.exists'   => 'Kategori yang dipilih tidak ditemukan.',
+            'name.required'        => 'Nama produk wajib diisi.',
+            'name.max'             => 'Nama produk maksimal 150 huruf.',
+            'price.required'       => 'Harga wajib diisi.',
+            'price.integer'        => 'Harga harus berupa angka bulat.',
+            'price.min'            => 'Harga tidak boleh kurang dari 0.',
+            'stock.required'       => 'Stok wajib diisi.',
+            'stock.integer'        => 'Stok harus berupa angka bulat.',
+            'stock.min'            => 'Stok tidak boleh kurang dari 0.',
+            'min_stock.required'   => 'Stok minimum wajib diisi.',
+            'min_stock.integer'    => 'Stok minimum harus berupa angka bulat.',
+            'min_stock.min'        => 'Stok minimum tidak boleh kurang dari 0.',
+            'image.image'          => 'File harus berupa gambar.',
+            'image.mimes'          => 'Format gambar harus JPG, JPEG, PNG, atau WEBP.',
+            'image.max'            => 'Ukuran gambar maksimal 2 MB.',
+            'image.uploaded'       => 'Gambar gagal diunggah. Pastikan ukurannya tidak lebih dari 2 MB.',
         ]);
     }
 }

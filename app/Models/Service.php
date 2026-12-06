@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Service extends Model
 {
@@ -25,8 +26,8 @@ class Service extends Model
 
     protected $casts = ['is_active' => 'boolean'];
 
-    public function typeLabel(): string
+    public function options(): HasMany
     {
-        return self::TYPES[$this->type] ?? $this->type;
+        return $this->hasMany(ServiceOption::class)->orderBy('id');
     }
 }

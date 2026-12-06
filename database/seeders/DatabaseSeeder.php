@@ -21,3 +21,5 @@ class DatabaseSeeder extends Seeder
         ])->save();
     }
 }
+
+$this->call(ServiceSeeder::class);

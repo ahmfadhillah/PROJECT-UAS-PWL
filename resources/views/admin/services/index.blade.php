@@ -3,7 +3,20 @@
 @section('title', 'Layanan')
 
 @section('content')
-    <div class="mb-5 flex items-center justify-between">
+    <style>
+        .tabel-layanan { width: 100%; font-size: 0.9rem; }
+        .tabel-layanan th,
+        .tabel-layanan td { padding: 0.55rem 0.6rem; text-align: center; vertical-align: middle; }
+        .tabel-layanan th { font-size: 0.95rem; }
+        .tabel-layanan .nowrap { white-space: nowrap; }
+        .tabel-layanan td.harga { text-align: left; padding-left: 1rem; font-variant-numeric: tabular-nums; }
+        .tabel-layanan td.satuan { text-align: center; opacity: 0.7; }
+        .tabel-layanan .badge { height: 1.5rem; padding: 0 0.6rem; font-size: 0.8rem; white-space: nowrap; }
+        .tabel-layanan .btn { height: 1.75rem; min-height: 1.75rem; padding: 0 0.6rem; font-size: 0.8rem; }
+        .tabel-layanan .aksi { display: flex; align-items: center; justify-content: center; gap: 0.25rem; }
+    </style>
+
+    <div class="mb-4 flex items-center justify-between">
         <div>
             <h2 class="text-4xl font-bold text-neutral">Daftar Layanan</h2>
             <p class="mt-1 text-xl opacity-70">{{ $services->count() }} layanan</p>
@@ -18,7 +31,7 @@
     </div>
 
     {{-- Filter jenis layanan --}}
-    <div class="mb-5 flex flex-wrap gap-2">
+    <div class="mb-4 flex flex-wrap gap-2">
         <a href="{{ route('admin.services.index') }}"
            class="btn {{ request('type') ? 'btn-outline btn-neutral' : 'btn-neutral' }}">Semua</a>
         @foreach (\App\Models\Service::TYPES as $key => $label)
@@ -27,14 +40,15 @@
         @endforeach
     </div>
 
-    <div class="overflow-x-auto rounded-box bg-base-100 shadow-sm">
-        <table class="table">
+    <div class="rounded-box bg-base-100 shadow-sm" style="overflow: hidden;">
+        <table class="table tabel-layanan">
             <thead>
                 <tr>
-                    <th class="w-16">No</th>
+                    <th style="width: 3rem;">No</th>
                     <th>Jenis</th>
                     <th>Nama</th>
                     <th>Harga</th>
+                    <th>Satuan</th>
                     <th>Durasi</th>
                     <th>Status</th>
                     <th>Aksi</th>
@@ -44,43 +58,41 @@
                 @forelse ($services as $service)
                     <tr class="hover:bg-base-200">
                         <td class="opacity-60">{{ $loop->iteration }}</td>
-                        <td>
-                            <span class="badge badge-secondary badge-lg">{{ $service->typeLabel() }}</span>
+                        <td class="nowrap">
+                            <span class="badge badge-secondary">{{ $service->typeLabel() }}</span>
                         </td>
                         <td class="font-medium">{{ $service->name }}</td>
-                        <td>
-                            Rp {{ number_format($service->price, 0, ',', '.') }}
-                            <span class="opacity-60">/ {{ $service->price_unit }}</span>
-                        </td>
-                        <td>
+                        <td class="nowrap harga">Rp {{ number_format($service->price, 0, ',', '.') }}</td>
+                        <td class="nowrap satuan">{{ $service->price_unit }}</td>
+                        <td class="nowrap">
                             @if ($service->duration_minutes)
                                 {{ $service->duration_minutes }} menit
                             @else
                                 <span class="opacity-40">-</span>
                             @endif
                         </td>
-                        <td>
+                        <td class="nowrap">
                             @if ($service->is_active)
-                                <span class="badge badge-success badge-lg font-semibold text-white">Aktif</span>
+                                <span class="badge badge-success font-semibold text-white">Aktif</span>
                             @else
-                                <span class="badge badge-ghost badge-lg font-semibold">Nonaktif</span>
+                                <span class="badge badge-ghost font-semibold">Nonaktif</span>
                             @endif
                         </td>
                         <td>
-                            <div class="flex items-center gap-2">
-                                <a href="{{ route('admin.services.edit', $service) }}" class="btn btn-sm btn-ghost">Edit</a>
+                            <div class="aksi">
+                                <a href="{{ route('admin.services.edit', $service) }}" class="btn btn-ghost">Edit</a>
                                 <form action="{{ route('admin.services.destroy', $service) }}" method="POST"
                                       onsubmit="event.preventDefault(); konfirmasiHapus(this, @js($service->name))">
                                     @csrf
                                     @method('DELETE')
-                                    <button class="btn btn-sm btn-error btn-outline">Hapus</button>
+                                    <button class="btn btn-error btn-outline">Hapus</button>
                                 </form>
                             </div>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="py-8 text-center opacity-50">Belum ada layanan.</td>
+                        <td colspan="8" class="py-8 text-center opacity-50">Belum ada layanan.</td>
                     </tr>
                 @endforelse
             </tbody>
