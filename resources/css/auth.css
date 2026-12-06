@@ -1,0 +1,128 @@
+/*
+ * Gaya halaman login & registrasi (Coco Petshop).
+ * Semua aturan dibatasi di dalam .auth-page supaya tidak bentrok dengan halaman lain.
+ */
+
+/* ===== Keyframes ===== */
+@keyframes auth-fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes auth-blob {
+    0%, 100% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; transform: translate(0, 0) rotate(0); }
+    50% { border-radius: 70% 30% 46% 54% / 30% 39% 61% 70%; transform: translate(20px, -25px) rotate(20deg); }
+}
+@keyframes auth-float-paw {
+    0% { transform: translateY(0) rotate(var(--r)); opacity: 0; }
+    15%, 85% { opacity: .5; }
+    100% { transform: translateY(-110vh) rotate(calc(var(--r) + 40deg)); opacity: 0; }
+}
+@keyframes auth-twinkle { 0%, 100% { opacity: .2; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes auth-logo-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes auth-step {
+    0% { opacity: 0; scale: .4; }
+    8% { opacity: 1; scale: 1.15; }
+    14% { scale: 1; }
+    55% { opacity: 1; }
+    75%, 100% { opacity: 0; }
+}
+@keyframes auth-shake {
+    10%, 90% { transform: translateX(-1px); }
+    20%, 80% { transform: translateX(3px); }
+    30%, 50%, 70% { transform: translateX(-6px); }
+    40%, 60% { transform: translateX(6px); }
+}
+@keyframes auth-ripple { to { transform: scale(4); opacity: 0; } }
+@keyframes auth-pop { 0% { transform: scale(0); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes auth-hop {
+    0%, 100% { transform: translate(50%, -50%) rotate(15deg); }
+    50% { transform: translate(50%, -80%) rotate(-10deg); }
+}
+@keyframes auth-cat-spin { to { transform: rotate(360deg); } }
+@keyframes auth-fall { to { transform: translate(var(--x), 105vh) rotate(var(--rot)); } }
+
+.auth-page {
+    /* Seluruh halaman tidak bisa diblok, kecuali isi kolom input */
+    &, & * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    & input, & textarea { -webkit-user-select: text; user-select: text; }
+    & img { -webkit-user-drag: none; }
+    & aside img { pointer-events: none; }
+
+    /* Sembunyikan ikon mata bawaan Edge supaya tidak dobel */
+    & input[type="password"]::-ms-reveal,
+    & input[type="password"]::-ms-clear { display: none; }
+
+    /* ===== Animasi masuk ===== */
+    & .anim-up { opacity: 0; animation: auth-fade-up .7s cubic-bezier(.2, .8, .2, 1) forwards; }
+    & .d1 { animation-delay: .08s; } & .d2 { animation-delay: .16s; } & .d3 { animation-delay: .24s; }
+    & .d4 { animation-delay: .32s; } & .d5 { animation-delay: .40s; } & .d6 { animation-delay: .48s; }
+    & .d7 { animation-delay: .56s; } & .d8 { animation-delay: .64s; }
+
+    /* ===== Latar ===== */
+    & .blob { position: absolute; filter: blur(2px); animation: auth-blob 12s ease-in-out infinite; }
+    & .paw { position: absolute; bottom: -60px; width: var(--s); color: #fff; animation: auth-float-paw var(--t) linear infinite; animation-delay: var(--d); }
+    & .spark { position: absolute; color: #fbb003; animation: auth-twinkle 2.4s ease-in-out infinite; }
+
+    /* ===== Logo ===== */
+    & .logo-wrap { position: relative; display: flex; flex-direction: column; align-items: center; }
+    & .logo-img {
+        width: 22rem; max-width: 100%; height: auto;
+        filter: drop-shadow(0 10px 14px rgb(30 5 40 / .3));
+        opacity: 0; animation: auth-logo-in .8s ease-out forwards;
+    }
+    & .trail { display: flex; gap: .85rem; margin-top: 1.75rem; height: 2.5rem; align-items: center; }
+    & .trail svg { width: 1.35rem; color: #fbb003; opacity: 0; animation: auth-step 4.2s ease-in-out infinite; }
+    & .trail svg:nth-child(odd) { transform: translateY(-9px) rotate(90deg); }
+    & .trail svg:nth-child(even) { transform: translateY(9px) rotate(90deg); }
+    & #logoBox.react-shake { animation: auth-shake .5s; }
+
+    /* ===== Kolom isian ===== */
+    & .field { position: relative; }
+    & .field input[type="text"],
+    & .field input[type="email"],
+    & .field input[type="password"] { padding-top: 1.35rem; padding-bottom: .45rem; }
+    & .field label {
+        position: absolute; left: 3rem; top: 50%; transform: translateY(-50%);
+        color: #9b8a97; pointer-events: none; transition: all .2s ease; font-size: .95rem;
+    }
+    & .field input:focus + label,
+    & .field input:not(:placeholder-shown) + label { top: .85rem; font-size: .72rem; color: #8e6196; font-weight: 700; }
+    & .field .icon {
+        position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+        color: #b49bb8; transition: color .2s, transform .2s; z-index: 1;
+    }
+    & .field:focus-within .icon { color: #8e6196; transform: translateY(-50%) scale(1.15); }
+    & .field .bar {
+        position: absolute; left: 50%; right: 50%; bottom: 0; height: 2px;
+        background: linear-gradient(90deg, #8e6196, #fbb003);
+        transition: left .35s ease, right .35s ease; border-radius: 2px;
+    }
+    & .field:focus-within .bar { left: 8px; right: 8px; }
+    & .field .ok {
+        position: absolute; right: 1rem; top: 50%; transform: translateY(-50%) scale(0);
+        color: #3bb273; transition: transform .3s cubic-bezier(.34, 1.56, .64, 1);
+    }
+    & .field.valid .ok { transform: translateY(-50%) scale(1); }
+    & .field.has-toggle .ok { right: 3.2rem; }
+    & .shake { animation: auth-shake .5s; }
+
+    & .err { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .25s, opacity .25s, margin .25s; }
+    & .err.show { max-height: 2rem; opacity: 1; margin-top: .35rem; }
+
+    /* ===== Progres pendaftaran ===== */
+    & #progBar { transition: width .5s cubic-bezier(.34, 1.3, .64, 1); }
+    & #progPaw { animation: auth-hop .9s ease-in-out infinite; }
+
+    /* ===== Tombol ===== */
+    & .btn-auth { position: relative; overflow: hidden; cursor: pointer; transition: transform .15s, box-shadow .2s, background-color .3s; }
+    & .btn-auth:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 24px rgb(142 97 150 / .35); }
+    & .btn-auth:active:not(:disabled) { transform: scale(.98); }
+    & .btn-auth:disabled { cursor: wait; opacity: .95; }
+    & .cat-spin { animation: auth-cat-spin 1s linear infinite; pointer-events: none; }
+    & .ripple { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .5); transform: scale(0); animation: auth-ripple .6s linear; pointer-events: none; }
+    & .pop { animation: auth-pop .4s ease-out; }
+
+    & .confetti { position: fixed; top: -10px; width: 9px; height: 14px; z-index: 50; pointer-events: none; animation: auth-fall var(--t) cubic-bezier(.3, .6, .6, 1) forwards; }
+
+    @media (prefers-reduced-motion: reduce) {
+        &, & *, & *::before, & *::after { animation: none !important; transition: none !important; }
+        & .anim-up, & .logo-img { opacity: 1 !important; }
+    }
+}
