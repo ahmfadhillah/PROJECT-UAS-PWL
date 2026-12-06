@@ -3,67 +3,61 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Booking extends Model
 {
+    // Status mengikuti enum di migration bookings
+    public const STATUSES = [
+        'pending'     => 'Menunggu',
+        'confirmed'   => 'Dikonfirmasi',
+        'in_progress' => 'Berlangsung',
+        'completed'   => 'Selesai',
+        'cancelled'   => 'Dibatalkan',
+    ];
+
     protected $fillable = [
-        'service_option_id', 'service_type', 'owner_name', 'phone', 'pet_name',
-        'pet_type', 'booking_date', 'booking_time', 'check_out', 'weight',
-        'pet_count', 'use_courier', 'address', 'notes', 'total_price', 'status',
+        'booking_code', 'user_id', 'pet_id', 'service_id',
+        'booking_date', 'booking_time', 'check_out_date', 'nights',
+        'total_price', 'status', 'notes',
     ];
 
     protected $casts = [
-        'booking_date' => 'date',
-        'check_out'    => 'date',
-        'use_courier'  => 'boolean',
+        'booking_date'   => 'date',
+        'check_out_date' => 'date',
+        'total_price'    => 'decimal:2',
     ];
 
-    public function option()
+    public function user(): BelongsTo
     {
-        return $this->belongsTo(ServiceOption::class, 'service_option_id');
+        return $this->belongsTo(User::class);
     }
 
-    public function whatsappUrl(): string
+    public function pet(): BelongsTo
     {
-        $this->loadMissing('option');
+        return $this->belongsTo(Pet::class);
+    }
 
-        $labels = ['grooming' => 'Grooming', 'vet' => 'Dokter Hewan', 'hotel' => 'Pet Hotel'];
-        $rp = fn ($n) => 'Rp' . number_format($n, 0, ',', '.');
+    public function service(): BelongsTo
+    {
+        return $this->belongsTo(Service::class);
+    }
 
-        $lines = [
-            'Halo Coco Petshop, saya ingin booking.',
-            '',
-            'Nama pemilik: ' . $this->owner_name,
-            'No. WhatsApp: ' . $this->phone,
-            'Nama hewan: ' . $this->pet_name . ' (' . $this->pet_type . ')',
-            '',
-            'Layanan: ' . $labels[$this->service_type],
-            'Pilihan: ' . $this->option->name . ($this->option->note ? ' (' . $this->option->note . ')' : ''),
-        ];
+    public function statusLabel(): string
+    {
+        return self::STATUSES[$this->status] ?? $this->status;
+    }
 
-        if ($this->service_type === 'hotel') {
-            $lines[] = 'Check-in: ' . $this->booking_date->format('d-m-Y');
-            $lines[] = 'Check-out: ' . $this->check_out->format('d-m-Y');
-            $lines[] = 'Jumlah hewan: ' . $this->pet_count;
-        } else {
-            if ($this->service_type === 'grooming') {
-                $lines[] = 'Berat: ' . $this->weight . ' kg';
-            }
-            $lines[] = 'Tanggal: ' . $this->booking_date->format('d-m-Y') . ($this->booking_time ? ', jam ' . $this->booking_time : '');
-        }
-
-        if ($this->notes) {
-            $lines[] = 'Keluhan/catatan: ' . $this->notes;
-        }
-
-        if ($this->use_courier) {
-            $lines[] = 'Layanan antar: Ya';
-            $lines[] = 'Alamat: ' . $this->address;
-        }
-
-        $lines[] = '';
-        $lines[] = ($this->service_type === 'vet' ? 'Estimasi total: mulai ' : 'Estimasi total: ') . $rp($this->total_price);
-
-        return 'https://wa.me/' . config('petshop.wa_number') . '?text=' . rawurlencode(implode("\n", $lines));
+    // Warna badge daisyUI untuk tiap status
+    public function statusBadgeClass(): string
+    {
+        return match ($this->status) {
+            'pending'     => 'badge-warning',
+            'confirmed'   => 'badge-info',
+            'in_progress' => 'badge-secondary',
+            'completed'   => 'badge-success',
+            'cancelled'   => 'badge-error',
+            default       => 'badge-ghost',
+        };
     }
 }

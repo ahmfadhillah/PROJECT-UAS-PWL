@@ -18,16 +18,16 @@
     </div>
 
     <div class="overflow-x-auto rounded-box bg-base-100 shadow-sm">
-        <table class="table tabel-produk">
+        <table class="table tabel-produk text-center">
             <thead>
                 <tr>
-                    <th class="w-16">No</th>
-                    <th>Gambar</th>
-                    <th>Nama</th>
-                    <th>Kategori</th>
-                    <th>Harga</th>
-                    <th>Stok</th>
-                    <th class="">Aksi</th>
+                    <th class="w-16 text-center">No</th>
+                    <th class="text-center">Gambar</th>
+                    <th class="text-center">Nama</th>
+                    <th class="text-center">Kategori</th>
+                    <th class="text-center">Harga</th>
+                    <th class="text-center">Stok</th>
+                    <th class="text-center">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -37,18 +37,18 @@
                         <td>
                             @if ($product->image)
                                 <img src="{{ asset('storage/' . $product->image) }}"
-                                     class="h-24 w-24 rounded-lg border border-base-300 object-cover" alt="{{ $product->name }}">
+                                     class="mx-auto h-24 w-24 rounded-lg border border-base-300 object-cover" alt="{{ $product->name }}">
                             @else
-                                <div class="h-24 w-24 rounded-lg bg-base-300"></div>
+                                <div class="mx-auto h-24 w-24 rounded-lg bg-base-300"></div>
                             @endif
                         </td>
                         <td class="font-medium">{{ $product->name }}</td>
                         <td>
                             <span class="badge badge-secondary">{{ $product->category->name }}</span>
                         </td>
-                        <td>Rp {{ number_format($product->price, 0, ',', '.') }}</td>
+                        <td class="whitespace-nowrap">Rp {{ number_format($product->price, 0, ',', '.') }}</td>
                         <td>
-                            <div class="flex items-center gap-2">
+                            <div class="flex items-center justify-center gap-2">
                                 <span>{{ $product->stock }}</span>
                                 @if ($product->isLowStock())
                                     <span class="badge badge-error font-semibold text-white">Stok menipis</span>
@@ -56,7 +56,7 @@
                             </div>
                         </td>
                         <td>
-                            <div class="flex items-center justify-end gap-2">
+                            <div class="flex items-center justify-center gap-2">
                                 <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-sm btn-ghost">Edit</a>
                                 <form action="{{ route('admin.products.destroy', $product) }}" method="POST"
                                       onsubmit="event.preventDefault(); konfirmasiHapus(this, @js($product->name))">

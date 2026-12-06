@@ -17,14 +17,14 @@
         </a>
     </div>
 
-    <div class="overflow-x-auto rounded-box bg-base-100 shadow-sm">
-        <table class="table">
+       <div class="overflow-x-auto rounded-box bg-base-100 shadow-sm">
+        <table class="table text-center">
             <thead>
                 <tr>
-                    <th class="w-16">No</th>
-                    <th class="w-2/5">Nama</th>
-                    <th class="w-1/4">Jumlah Produk</th>
-                    <th class="w-1/4">Aksi</th>
+                    <th class="w-16 text-center">No</th>
+                    <th class="w-2/5 text-center">Nama</th>
+                    <th class="w-1/4 text-center">Jumlah Produk</th>
+                    <th class="w-1/4 text-center">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -36,7 +36,7 @@
                             <span class="badge badge-secondary badge-lg">{{ $category->products_count }} produk</span>
                         </td>
                         <td>
-                            <div class="flex items-center justify-start gap-2">
+                            <div class="flex items-center justify-center gap-2">
                                 <a href="{{ route('admin.categories.edit', $category) }}" class="btn btn-sm btn-ghost">Edit</a>
                                 <form action="{{ route('admin.categories.destroy', $category) }}" method="POST"
                                       onsubmit="event.preventDefault(); konfirmasiHapus(this, @js($category->name))">
