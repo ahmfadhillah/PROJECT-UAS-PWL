@@ -12,6 +12,14 @@ Route::get('/', function () {
     return view('home');
 });
 
+// ===== Halaman pengunjung =====
+Route::get('/layanan', [ServiceController::class, 'index'])->name('layanan');
+
+Route::post('/booking', [BookingController::class, 'store'])
+    ->middleware('throttle:10,1')   // maksimal 10 booking per menit per pengunjung
+    ->name('booking.store');
+
+// ===== Admin =====
 Route::get('/admin/dashboard', [DashboardController::class, 'index'])
     ->name('admin.dashboard');
 
