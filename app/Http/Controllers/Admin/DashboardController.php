@@ -60,6 +60,38 @@ class DashboardController extends Controller
             'data'   => collect(array_keys(Service::TYPES))->map(fn ($k) => (int) ($perJenis[$k] ?? 0))->all(),
         ];
 
-        return view('admin.dashboard', compact('stats', 'chartBulanan', 'chartLayanan'));
+        // Booking yang menunggu konfirmasi (5 paling awal), plus jumlah totalnya
+        $jumlahMenunggu = Booking::where('status', 'pending')->count();
+        $menunggu = Booking::query()
+            ->with(['user', 'pet', 'service'])
+            ->where('status', 'pending')
+            ->orderBy('booking_date')
+            ->orderBy('id')
+            ->limit(5)
+            ->get();
+
+        // Jadwal hari ini: booking yang mulai hari ini atau check-out hari ini
+        $jadwalHariIni = Booking::query()
+            ->with(['pet', 'service'])
+            ->where('status', '!=', 'cancelled')
+            ->where(function ($q) use ($today) {
+                $q->whereDate('booking_date', $today)
+                  ->orWhereDate('check_out_date', $today);
+            })
+            ->orderByRaw('booking_time IS NULL, booking_time')
+            ->limit(8)
+            ->get();
+
+        // Produk dengan stok menipis (5 paling sedikit)
+        $stokMenipis = Product::query()
+            ->whereColumn('stock', '<=', 'min_stock')
+            ->orderBy('stock')
+            ->limit(5)
+            ->get();
+
+        return view('admin.dashboard', compact(
+            'stats', 'chartBulanan', 'chartLayanan',
+            'menunggu', 'jumlahMenunggu', 'jadwalHariIni', 'stokMenipis'
+        ));
     }
 }
