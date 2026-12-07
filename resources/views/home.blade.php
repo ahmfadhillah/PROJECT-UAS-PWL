@@ -4,4 +4,14 @@
 
 @section('content')
     <x-hero />
+
+    <x-promo-banner />
+
+    <x-promo-highlights />
+
+    <x-testimonials />
+
+    <x-social-media />
+
+    <x-location />
 @endsection
