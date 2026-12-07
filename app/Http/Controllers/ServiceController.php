@@ -10,18 +10,30 @@ class ServiceController extends Controller
     public function index(): View
     {
         $services = Service::where('is_active', true)
-            ->with('options')
-            ->orderBy('sort_order')
+            ->orderBy('type')
             ->orderBy('id')
             ->get();
 
-        // Pilihan form diambil dari layanan dengan type yang sama
+        $typeMap = [
+            'grooming' => 'grooming',
+            'vet' => 'clinic',
+            'hotel' => 'boarding',
+        ];
+
         $catalog = [];
-        foreach (['grooming', 'vet', 'hotel'] as $type) {
-            $layanan = $services->firstWhere('type', $type);
-            $catalog[$type] = $layanan
-                ? $layanan->options->map(fn ($o) => $o->toCatalog())->values()
-                : [];
+        foreach ($typeMap as $tab => $dbType) {
+            $catalog[$tab] = $services
+                ->where('type', $dbType)
+                ->map(fn (Service $service) => [
+                    'id' => $service->id,
+                    'name' => $service->name,
+                    'note' => $service->price_unit,
+                    'price' => (int) round((float) $service->price),
+                    'small' => (int) round((float) $service->price),
+                    'big' => (int) round((float) $service->price),
+                    'normal' => null,
+                ])
+                ->values();
         }
 
         return view('services.index', compact('services', 'catalog'));

@@ -34,7 +34,7 @@
                 {{-- Tombol Aksi (Full-width di Mobile, Inline di Desktop) --}}
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                     <a
-                        href="#layanan"
+                        href="{{ route('booking.create') }}"
                         class="btn h-auto min-h-0 py-2 pl-6 pr-2 rounded-full border-none bg-[#FBB200] hover:bg-[#E5A000] text-[#3B2D2A] font-bold text-sm sm:text-[15px] shadow-sm justify-between sm:justify-center gap-3"
                     >
                         <span>Booking Layanan</span>
@@ -46,7 +46,7 @@
                     </a>
 
                     <a
-                        href="#katalog"
+                        href="{{ route('catalog.index') }}"
                         class="btn h-auto min-h-0 py-3 px-6 rounded-full bg-white hover:bg-[#F1E6F2] text-[#3B2D2A] border border-[#3B2D2A]/20 hover:border-[#9A679E]/40 font-semibold text-sm sm:text-[15px] shadow-none"
                     >
                         Lihat Katalog

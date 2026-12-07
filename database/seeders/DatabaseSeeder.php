@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
             'password' => 'password',
             'role' => 'admin',
         ])->save();
+
+        $this->call(PetshopSeeder::class);
     }
 }
-
-$this->call(ServiceSeeder::class);

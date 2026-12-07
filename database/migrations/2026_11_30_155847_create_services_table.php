@@ -10,12 +10,12 @@ return new class extends Migration
     {
         Schema::create('services', function (Blueprint $table) {
             $table->id();
-            $table->enum('type', ['grooming', 'vet', 'hotel']);
+            $table->enum('type', ['grooming', 'boarding', 'clinic']);
             $table->string('name');
+            $table->decimal('price', 12, 2);
+            $table->string('price_unit', 50);
+            $table->unsignedInteger('duration_minutes')->nullable();
             $table->text('description')->nullable();
-            $table->unsignedInteger('price');
-            $table->string('price_note')->default('Mulai dari');
-            $table->string('icon')->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });

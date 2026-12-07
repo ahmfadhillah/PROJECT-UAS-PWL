@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Booking;
-use App\Models\ServiceOption;
+use App\Models\Pet;
+use App\Models\Service;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
@@ -14,128 +16,180 @@ class BookingController extends Controller
 {
     public function store(Request $request): JsonResponse
     {
+        $user = $request->user();
+        if (! $user) {
+            return response()->json([
+                'message' => 'Silakan masuk (login) terlebih dahulu untuk melakukan booking layanan.',
+                'login_url' => route('login'),
+            ], 401);
+        }
+
         $data = $request->validate([
             'service_type' => ['required', Rule::in(['grooming', 'vet', 'hotel'])],
-            'option_id'    => ['required', 'integer'],
-            'owner_name'   => ['required', 'string', 'max:100'],
-            'phone'        => ['required', 'regex:/^[0-9+\-\s]{8,20}$/'],
-            'pet_name'     => ['required', 'string', 'max:100'],
-            'pet_type'     => ['required', Rule::in(['Kucing', 'Anjing'])],
+            'option_id' => ['required', 'integer'],
+            'owner_name' => ['required', 'string', 'max:100'],
+            'phone' => ['required', 'regex:/^[0-9+\-\s]{8,20}$/'],
+            'pet_name' => ['required', 'string', 'max:100'],
+            'pet_type' => ['required', Rule::in(['Kucing', 'Anjing'])],
 
-            'weight'       => ['required_if:service_type,grooming', 'nullable', 'numeric', 'min:0.1', 'max:100'],
+            'weight' => ['required_if:service_type,grooming', 'nullable', 'numeric', 'min:0.1', 'max:100'],
             'booking_date' => ['required', 'date', 'after_or_equal:today'],
             'booking_time' => ['required_if:service_type,grooming,vet', 'nullable', 'date_format:H:i'],
-            'check_out'    => ['required_if:service_type,hotel', 'nullable', 'date', 'after:booking_date'],
-            'pet_count'    => ['required_if:service_type,hotel', 'nullable', 'integer', 'min:1', 'max:5'],
-            'use_courier'  => ['nullable', 'boolean'],
-            'address'      => ['required_if:use_courier,true', 'nullable', 'string', 'max:500'],
-            'notes'        => ['nullable', 'string', 'max:500'],
+            'check_out' => ['required_if:service_type,hotel', 'nullable', 'date', 'after:booking_date'],
+            'pet_count' => ['required_if:service_type,hotel', 'nullable', 'integer', 'min:1', 'max:5'],
+            'use_courier' => ['nullable', 'boolean'],
+            'address' => ['required_if:use_courier,true', 'nullable', 'string', 'max:500'],
+            'notes' => ['nullable', 'string', 'max:500'],
         ], [
-            'phone.regex'                 => 'Format No. WhatsApp tidak valid.',
+            'phone.regex' => 'Format No. WhatsApp tidak valid.',
             'booking_date.after_or_equal' => 'Tanggal booking tidak boleh sebelum hari ini.',
-            'check_out.after'             => 'Check-out harus setelah check-in.',
-            'address.required_if'         => 'Isi alamat pengantaran.',
+            'check_out.after' => 'Check-out harus setelah check-in.',
+            'address.required_if' => 'Isi alamat pengantaran.',
         ]);
 
-        // Pilihan harus milik layanan yang aktif dan bertipe sama
-        $option = ServiceOption::whereHas('service', fn ($q) => $q
-            ->where('type', $data['service_type'])
-            ->where('is_active', true))
+        $dbType = match ($data['service_type']) {
+            'grooming' => 'grooming',
+            'vet' => 'clinic',
+            'hotel' => 'boarding',
+        };
+
+        $service = Service::where('is_active', true)
+            ->where('type', $dbType)
             ->find($data['option_id']);
 
-        if (! $option) {
+        if (! $service) {
             throw ValidationException::withMessages(['option_id' => 'Pilihan layanan tidak valid.']);
         }
 
-        $total = $this->hitungTotal($option, $data);
+        $basePrice = (int) round((float) $service->price);
+        $total = $this->hitungTotal($basePrice, $data);
+
+        $nights = null;
+        if ($data['service_type'] === 'hotel' && ! empty($data['check_out'])) {
+            $nights = (int) round(
+                Carbon::parse($data['booking_date'])->startOfDay()
+                    ->diffInDays(Carbon::parse($data['check_out'])->startOfDay(), true)
+            );
+        }
+
+        $species = $data['pet_type'] === 'Anjing' ? 'dog' : 'cat';
+        $pet = Pet::firstOrCreate([
+            'user_id' => $user->id,
+            'name' => $data['pet_name'],
+            'species' => $species,
+        ]);
+
+        $catatan = array_filter([
+            "WA: {$data['phone']}",
+            ! empty($data['weight']) ? "Berat: {$data['weight']} kg" : null,
+            ($data['service_type'] === 'hotel' && ! empty($data['pet_count'])) ? "Jumlah hewan: {$data['pet_count']}" : null,
+            ! empty($data['use_courier']) ? 'Antar kurir: ' . ($data['address'] ?? '-') : null,
+            $data['notes'] ?? null,
+        ]);
+
+        do {
+            $kode = 'BK-' . now()->format('Ymd') . '-' . Str::upper(Str::random(4));
+        } while (Booking::where('booking_code', $kode)->exists());
 
         $booking = Booking::create([
-            'service_type'      => $data['service_type'],
-            'service_option_id' => $option->id,
-            'owner_name'        => $data['owner_name'],
-            'phone'             => $data['phone'],
-            'pet_name'          => $data['pet_name'],
-            'pet_type'          => $data['pet_type'],
-            'weight'            => $data['weight'] ?? null,
-            'booking_date'      => $data['booking_date'],
-            'booking_time'      => $data['booking_time'] ?? null,
-            'check_out'         => $data['check_out'] ?? null,
-            'pet_count'         => $data['pet_count'] ?? 1,
-            'use_courier'       => (bool) ($data['use_courier'] ?? false),
-            'address'           => $data['address'] ?? null,
-            'notes'             => $data['notes'] ?? null,
-            'total_price'       => $total,
+            'booking_code' => $kode,
+            'user_id' => $user->id,
+            'pet_id' => $pet->id,
+            'service_id' => $service->id,
+            'booking_date' => $data['booking_date'],
+            'booking_time' => $data['booking_time'] ?? null,
+            'check_out_date' => $data['check_out'] ?? null,
+            'nights' => $nights,
+            'total_price' => $total,
+            'status' => 'pending',
+            'notes' => implode(' | ', $catatan),
         ]);
 
         return response()->json([
-            'id'     => $booking->id,
-            'total'  => $total,
-            'wa_url' => $this->waUrl($booking, $option),
+            'id' => $booking->id,
+            'booking_code' => $booking->booking_code,
+            'total' => $total,
+            'wa_url' => $this->waUrl($booking->booking_code, $service->name, $data, $total),
         ], 201);
     }
 
-    /** Harga dihitung ulang di server, jadi tidak bisa diubah dari browser. */
-    private function hitungTotal(ServiceOption $option, array $data): int
+    /**
+     * Harga dihitung ulang di server, jadi tidak bisa diubah dari browser.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    private function hitungTotal(int $price, array $data): int
     {
+        $weightExtraFrom = (float) config('petshop.weight_extra_from', 5);
+        $weightExtraFee = (int) config('petshop.weight_extra_fee', 10000);
+
         switch ($data['service_type']) {
             case 'grooming':
-                $kg    = (float) $data['weight'];
-                $besar = $kg >= config('petshop.weight_big');
-                $total = $besar ? ($option->price_big ?? $option->price) : $option->price;
-                if ($kg > config('petshop.weight_extra_from')) {
-                    $total += config('petshop.weight_extra_fee');
+                $kg = (float) $data['weight'];
+                $total = $price;
+                if ($kg > $weightExtraFrom) {
+                    $total += $weightExtraFee;
                 }
+
                 return (int) $total;
 
             case 'vet':
-                return (int) $option->price;
+                return $price;
 
             default: // hotel
                 $hari = (int) round(
                     Carbon::parse($data['booking_date'])->startOfDay()
                         ->diffInDays(Carbon::parse($data['check_out'])->startOfDay(), true)
                 );
-                return $hari * (int) $data['pet_count'] * (int) $option->price;
+
+                return $hari * (int) $data['pet_count'] * $price;
         }
     }
 
-    private function waUrl(Booking $b, ServiceOption $option): string
+    /**
+     * Susun tautan WhatsApp konfirmasi booking.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    private function waUrl(string $kodeBooking, string $namaLayanan, array $data, int $total): string
     {
-        $judul = ['grooming' => 'Grooming', 'vet' => 'Jasa Dokter Hewan', 'hotel' => 'Pet Hotel'][$b->service_type];
-        $rp    = fn (int $n) => 'Rp' . number_format($n, 0, ',', '.');
+        $judul = ['grooming' => 'Grooming', 'vet' => 'Jasa Dokter Hewan', 'hotel' => 'Pet Hotel'][$data['service_type']];
+        $rp = fn (int $n) => 'Rp' . number_format($n, 0, ',', '.');
 
         $baris = [
-            "*Booking {$judul}* (#{$b->id})",
-            "Nama pemilik: {$b->owner_name}",
-            "No. WhatsApp: {$b->phone}",
-            "Nama hewan: {$b->pet_name} ({$b->pet_type})",
-            "Layanan: {$option->name}",
+            "*Booking {$judul}* ({$kodeBooking})",
+            "Nama pemilik: {$data['owner_name']}",
+            "No. WhatsApp: {$data['phone']}",
+            "Nama hewan: {$data['pet_name']} ({$data['pet_type']})",
+            "Layanan: {$namaLayanan}",
         ];
 
-        if ($b->service_type === 'grooming') {
-            $baris[] = "Berat: {$b->weight} kg";
+        if ($data['service_type'] === 'grooming') {
+            $baris[] = "Berat: {$data['weight']} kg";
         }
-        if ($b->service_type === 'hotel') {
-            $baris[] = 'Check-in: ' . $b->booking_date->format('d/m/Y');
-            $baris[] = 'Check-out: ' . $b->check_out->format('d/m/Y');
-            $baris[] = "Jumlah hewan: {$b->pet_count}";
+        if ($data['service_type'] === 'hotel') {
+            $baris[] = 'Check-in: ' . Carbon::parse($data['booking_date'])->format('d/m/Y');
+            $baris[] = 'Check-out: ' . Carbon::parse($data['check_out'])->format('d/m/Y');
+            $baris[] = "Jumlah hewan: {$data['pet_count']}";
         } else {
-            $baris[] = 'Jadwal: ' . $b->booking_date->format('d/m/Y') . ' ' . substr($b->booking_time, 0, 5);
+            $baris[] = 'Jadwal: ' . Carbon::parse($data['booking_date'])->format('d/m/Y') . ' ' . substr((string) ($data['booking_time'] ?? ''), 0, 5);
         }
-        if ($b->notes) {
-            $baris[] = "Keluhan: {$b->notes}";
+        if (! empty($data['notes'])) {
+            $baris[] = "Keluhan: {$data['notes']}";
         }
-        if ($b->use_courier) {
-            $baris[] = "Layanan antar: Ya, alamat {$b->address}";
+        if (! empty($data['use_courier'])) {
+            $baris[] = "Layanan antar: Ya, alamat {$data['address']}";
         }
 
-        $prefix  = $b->service_type === 'vet' ? 'mulai ' : '';
+        $prefix = $data['service_type'] === 'vet' ? 'mulai ' : '';
         $baris[] = '';
-        $baris[] = "Estimasi: {$prefix}{$rp($b->total_price)}";
-        if ($b->pet_type !== 'Kucing') {
+        $baris[] = "Estimasi: {$prefix}{$rp($total)}";
+        if ($data['pet_type'] !== 'Kucing') {
             $baris[] = 'Catatan: harga untuk hewan selain kucing dikonfirmasi admin.';
         }
 
-        return 'https://wa.me/' . config('petshop.wa_number') . '?text=' . rawurlencode(implode("\n", $baris));
+        $waNumber = config('petshop.wa_number', '6281515382222');
+
+        return 'https://wa.me/' . $waNumber . '?text=' . rawurlencode(implode("\n", $baris));
     }
 }

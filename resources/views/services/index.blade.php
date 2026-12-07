@@ -1,40 +1,48 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Layanan - Coco Petshop</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon-cat.png') }}">
+    <title>Layanan & Booking - Coco Petshop Kediri</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#f7f3fb] text-[#2e1f3d]">
+<body class="bg-[#FBF9FC] text-[#3B2D2A] min-h-screen flex flex-col antialiased">
+
+@include('layouts.navbar')
 
 @php
 $input = 'mt-1 w-full rounded-xl border border-[#e6d5f0] bg-white px-4 py-2.5 text-sm focus:border-[#7b4a9e] focus:outline-none';
 $label = 'block text-sm font-semibold text-[#5b3a78]';
 @endphp
 
-<main class="mx-auto max-w-6xl px-8 py-10">
+<main class="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8 py-10">
     <h1 class="text-4xl font-bold text-[#7b4a9e]">Layanan Kami</h1>
     <p class="mt-2 text-[#7a6a8a]">Pilih perawatan yang sesuai untuk peliharaan kesayangan Anda.</p>
 
     <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        @foreach ($services as $service)
-            <div class="overflow-hidden rounded-3xl bg-white shadow-md">
-                <div class="flex h-48 items-center justify-center bg-[#e9d9f3] text-7xl">{{ $service->icon }}</div>
+        @forelse ($services as $service)
+            <div class="overflow-hidden rounded-3xl bg-white shadow-md border border-[#EFE3F0]">
+                <div class="flex h-48 items-center justify-center bg-[#e9d9f3] text-7xl">{{ $service->defaultIcon() }}</div>
                 <div class="p-6">
-                    <h2 class="text-xl font-bold text-[#7b4a9e]">{{ $service->name }}</h2>
+                    <span class="inline-block rounded-full bg-[#F1E6F2] px-3 py-0.5 text-xs font-semibold text-[#7b4a9e]">{{ $service->typeLabel() }}</span>
+                    <h2 class="mt-2 text-xl font-bold text-[#7b4a9e]">{{ $service->name }}</h2>
                     <p class="mt-2 text-[#7a6a8a]">{{ $service->description }}</p>
-                    <p class="mt-4 text-sm text-[#7a6a8a]">{{ $service->price_note }}</p>
+                    <p class="mt-4 text-sm text-[#7a6a8a]">{{ $service->price_unit }}</p>
                     <p class="text-2xl font-bold text-[#e09c00]">Rp{{ number_format($service->price, 0, ',', '.') }}</p>
                 </div>
             </div>
-        @endforeach
+        @empty
+            <div class="col-span-full rounded-3xl border border-[#EFE3F0] bg-white p-10 text-center text-[#7a6a8a]">
+                Belum ada layanan aktif yang ditambahkan oleh admin.
+            </div>
+        @endforelse
     </div>
 
     <div class="mt-8 text-center">
         <button type="button" id="open-booking"
-                class="rounded-2xl bg-[#f9b000] px-10 py-4 text-sm font-semibold text-[#4a2a66] hover:bg-[#e09c00]">
+                class="cursor-pointer rounded-2xl bg-[#f9b000] px-10 py-4 text-sm font-semibold text-[#4a2a66] hover:bg-[#e09c00]">
             Booking Layanan
         </button>
     </div>
@@ -59,8 +67,14 @@ $label = 'block text-sm font-semibold text-[#5b3a78]';
         <form id="booking-form" novalidate class="mt-4 space-y-4">
 
             {{-- Data umum --}}
+            @guest
+                <div class="rounded-xl border border-[#e6d5f0] bg-[#f7f3fb] p-3 text-xs text-[#5b3a78]">
+                    Sudah punya akun? <a href="{{ route('login') }}" class="font-bold underline">Masuk</a> atau <a href="{{ route('register') }}" class="font-bold underline">Daftar</a> terlebih dahulu sebelum mengirim booking.
+                </div>
+            @endguest
+
             <div class="grid gap-4 sm:grid-cols-2">
-                <div><label class="{{ $label }}">Nama pemilik</label><input id="owner" type="text" class="{{ $input }}"></div>
+                <div><label class="{{ $label }}">Nama pemilik</label><input id="owner" type="text" value="{{ auth()->user()?->name }}" class="{{ $input }}"></div>
                 <div><label class="{{ $label }}">No. WhatsApp</label><input id="phone" type="tel" class="{{ $input }}"></div>
                 <div><label class="{{ $label }}">Nama hewan</label><input id="pet" type="text" class="{{ $input }}"></div>
                 <div>
@@ -156,11 +170,14 @@ $label = 'block text-sm font-semibold text-[#5b3a78]';
     </div>
 </div>
 
+@include('layouts.footer')
+
 <script>
     // ===== Data dari database (lewat ServiceController) =====
-    const WEIGHT_BIG = @json(config('petshop.weight_big'));
-    const WEIGHT_EXTRA_FROM = @json(config('petshop.weight_extra_from'));
-    const WEIGHT_EXTRA_FEE = @json(config('petshop.weight_extra_fee'));
+    const WEIGHT_BIG = @json(config('petshop.weight_big', 2));
+    const WEIGHT_EXTRA_FROM = @json(config('petshop.weight_extra_from', 5));
+    const WEIGHT_EXTRA_FEE = @json(config('petshop.weight_extra_fee', 10000));
+    const AUTO_OPEN_BOOKING = @json(request()->routeIs('booking.create'));
 
     const GROOMING = @json($catalog['grooming']);
     const VET = @json($catalog['vet']);
@@ -171,13 +188,16 @@ $label = 'block text-sm font-semibold text-[#5b3a78]';
     const rupiah = n => 'Rp' + Number(n).toLocaleString('id-ID');
     let tab = 'grooming';
 
-    // isi dropdown
-    $('g-treatment').innerHTML = GROOMING.map((t, i) =>
-        `<option value="${i}">${t.name}${t.note ? ' (' + t.note + ')' : ''}</option>`).join('');
-    $('v-need').innerHTML = VET.map((t, i) =>
-        `<option value="${i}">${t.name} – mulai ${rupiah(t.price)}</option>`).join('');
-    $('h-package').innerHTML = HOTEL.map((t, i) =>
-        `<option value="${i}">${t.name} – ${rupiah(t.price)} / hari</option>`).join('');
+    // isi dropdown (aman jika kategori layanan belum memiliki item aktif)
+    $('g-treatment').innerHTML = GROOMING.length
+        ? GROOMING.map((t, i) => `<option value="${i}">${t.name}${t.note ? ' (' + t.note + ')' : ''}</option>`).join('')
+        : '<option value="">Belum ada layanan Grooming aktif</option>';
+    $('v-need').innerHTML = VET.length
+        ? VET.map((t, i) => `<option value="${i}">${t.name} – mulai ${rupiah(t.price)}</option>`).join('')
+        : '<option value="">Belum ada layanan Dokter Hewan aktif</option>';
+    $('h-package').innerHTML = HOTEL.length
+        ? HOTEL.map((t, i) => `<option value="${i}">${t.name} – ${rupiah(t.price)} / hari</option>`).join('')
+        : '<option value="">Belum ada paket Pet Hotel aktif</option>';
 
     // tanggal minimal hari ini
     const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -273,6 +293,16 @@ $label = 'block text-sm font-semibold text-[#5b3a78]';
     modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
+    // Buka popup otomatis jika datang dari route /booking atau parameter ?layanan=
+    const paramLayanan = new URLSearchParams(window.location.search).get('layanan');
+    const mapTab = { grooming: 'grooming', vet: 'vet', 'dokter-hewan': 'vet', clinic: 'vet', hotel: 'hotel', 'pet-hotel': 'hotel', boarding: 'hotel' };
+    if (paramLayanan && mapTab[paramLayanan]) {
+        tab = mapTab[paramLayanan];
+        openModal();
+    } else if (AUTO_OPEN_BOOKING) {
+        openModal();
+    }
+
     // ----- Alamat kurir -----
     $('g-kurir').addEventListener('change', e => $('g-alamat-box').classList.toggle('hidden', !e.target.checked));
     $('h-kurir').addEventListener('change', e => $('h-alamat-box').classList.toggle('hidden', !e.target.checked));
@@ -301,6 +331,7 @@ $label = 'block text-sm font-semibold text-[#5b3a78]';
         };
 
         if (tab === 'grooming') {
+            if (!GROOMING.length) return err('Layanan Grooming belum tersedia saat ini.');
             if (!$('g-date').value) return err('Pilih tanggal booking.');
             if (!(parseFloat($('g-weight').value) > 0)) return err('Isi berat badan hewan.');
             if ($('g-kurir').checked && !$('g-alamat').value.trim()) return err('Isi alamat pengantaran.');
@@ -315,6 +346,7 @@ $label = 'block text-sm font-semibold text-[#5b3a78]';
         }
 
         if (tab === 'vet') {
+            if (!VET.length) return err('Layanan Dokter Hewan belum tersedia saat ini.');
             if (!$('v-date').value) return err('Pilih tanggal booking.');
             Object.assign(p, {
                 option_id: VET[$('v-need').value].id,
@@ -325,6 +357,7 @@ $label = 'block text-sm font-semibold text-[#5b3a78]';
         }
 
         if (tab === 'hotel') {
+            if (!HOTEL.length) return err('Paket Pet Hotel belum tersedia saat ini.');
             if (!$('h-in').value || !$('h-out').value) return err('Isi tanggal check-in dan check-out.');
             if ($('h-kurir').checked && !$('h-alamat').value.trim()) return err('Isi alamat pengantaran.');
             Object.assign(p, {
@@ -343,7 +376,7 @@ $label = 'block text-sm font-semibold text-[#5b3a78]';
         btn.textContent = 'Mengirim...';
 
         try {
-            const res = await fetch('/booking', {
+            const res = await fetch('{{ route('booking.store') }}', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -356,6 +389,10 @@ $label = 'block text-sm font-semibold text-[#5b3a78]';
 
             if (!res.ok) {
                 if (wa) wa.close();
+                if (res.status === 401 && j.login_url) {
+                    window.location.href = j.login_url;
+                    return;
+                }
                 const first = j.errors ? Object.values(j.errors)[0][0] : j.message;
                 return err(first || 'Booking gagal dikirim.');
             }

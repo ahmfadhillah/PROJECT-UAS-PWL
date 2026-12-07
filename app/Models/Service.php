@@ -7,10 +7,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Service extends Model
 {
-    // Jenis layanan mengikuti migration Fadil: grooming, boarding, clinic
     public const TYPES = [
         'grooming' => 'Grooming',
-        'clinic'   => 'Dokter Hewan',
+        'clinic' => 'Dokter Hewan',
         'boarding' => 'Pet Hotel',
     ];
 
@@ -26,8 +25,23 @@ class Service extends Model
 
     protected $casts = ['is_active' => 'boolean'];
 
-    public function options(): HasMany
+    public function bookings(): HasMany
     {
-        return $this->hasMany(ServiceOption::class)->orderBy('id');
+        return $this->hasMany(Booking::class);
+    }
+
+    public function typeLabel(): string
+    {
+        return self::TYPES[$this->type] ?? $this->type;
+    }
+
+    public function defaultIcon(): string
+    {
+        return match ($this->type) {
+            'grooming' => '✂️',
+            'clinic' => '🩺',
+            'boarding' => '🏨',
+            default => '🐾',
+        };
     }
 }

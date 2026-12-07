@@ -2,57 +2,85 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
 use App\Models\Service;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class PetshopSeeder extends Seeder
 {
     public function run(): void
     {
-        $data = [
+        $categories = [
+            'Pakan Kucing',
+            'Pakan Anjing',
+            'Vitamin & Obat',
+            'Aksesoris & Pasir',
+        ];
+
+        foreach ($categories as $categoryName) {
+            Category::updateOrCreate(
+                ['slug' => Str::slug($categoryName)],
+                ['name' => $categoryName]
+            );
+        }
+
+        $services = [
             [
-                'type' => 'grooming', 'icon' => '✂️', 'name' => 'Grooming',
-                'description' => 'Harga menyesuaikan jenis treatment dan berat badan hewan.',
-                'price_note' => 'Mulai dari', 'price' => 40000,
-                'options' => [
-                    ['name' => 'Mandi Sehat', 'price' => 40000, 'price_big' => 45000],
-                    ['name' => 'Mandi Kutu/Jamur', 'price' => 50000, 'price_big' => 55000],
-                    ['name' => 'Mandi Lengkap Promo', 'price' => 60000, 'price_big' => 65000,
-                     'normal_price' => 70000, 'normal_price_big' => 75000,
-                     'note' => 'Free potong kuku + telinga'],
-                ],
+                'type' => 'grooming',
+                'name' => 'Mandi Sehat',
+                'description' => 'Mandi bersih dengan sampo lembut, pengeringan hangat, dan parfum anabul.',
+                'price' => 45000,
+                'price_unit' => 'per sesi',
+                'duration_minutes' => 60,
             ],
             [
-                'type' => 'vet', 'icon' => '🩺', 'name' => 'Jasa Dokter Hewan',
-                'description' => 'Vaksin dan pemeriksaan sesuai kebutuhan hewan. Periksa langsung di toko, booking lewat WhatsApp.',
-                'price_note' => 'Vaksin mulai dari', 'price' => 150000,
-                'options' => [
-                    // Tambah layanan dokter lain di sini kalau harganya sudah ada
-                    ['name' => 'Vaksin kucing (F3)', 'price' => 150000],
-                ],
+                'type' => 'grooming',
+                'name' => 'Mandi Kutu / Jamur',
+                'description' => 'Perawatan khusus anti kutu dan anti jamur untuk menjaga kesehatan kulit & bulu.',
+                'price' => 55000,
+                'price_unit' => 'per sesi',
+                'duration_minutes' => 75,
             ],
             [
-                'type' => 'hotel', 'icon' => '🏨', 'name' => 'Pet Hotel',
-                'description' => 'Penitipan hewan yang nyaman dan aman, harga dihitung per hari.',
-                'price_note' => 'Per hari', 'price' => 30000,
-                'options' => [
-                    ['name' => 'Penitipan harian', 'price' => 30000],
-                ],
+                'type' => 'grooming',
+                'name' => 'Mandi Lengkap Promo',
+                'description' => 'Mandi lengkap termasuk pembersihan telinga dan potong kuku higienis.',
+                'price' => 65000,
+                'price_unit' => 'per sesi',
+                'duration_minutes' => 90,
+            ],
+            [
+                'type' => 'clinic',
+                'name' => 'Pemeriksaan Umum & Konsultasi',
+                'description' => 'Pemeriksaan kondisi kesehatan anabul langsung bersama dokter hewan di toko.',
+                'price' => 50000,
+                'price_unit' => 'per kunjungan',
+                'duration_minutes' => 30,
+            ],
+            [
+                'type' => 'clinic',
+                'name' => 'Vaksinasi Kucing (F3)',
+                'description' => 'Vaksinasi dasar kucing termasuk cek suhu dan kondisi kesehatan sebelum tindakan.',
+                'price' => 150000,
+                'price_unit' => 'per kunjungan',
+                'duration_minutes' => 30,
+            ],
+            [
+                'type' => 'boarding',
+                'name' => 'Penitipan Harian (Pet Hotel)',
+                'description' => 'Kandang bersih terpantau, pencatatan berat badan, serta update foto/video harian via WA.',
+                'price' => 30000,
+                'price_unit' => 'per malam',
+                'duration_minutes' => null,
             ],
         ];
 
-        foreach ($data as $i => $row) {
-            $options = $row['options'];
-            unset($row['options']);
-
-            $service = Service::updateOrCreate(
+        foreach ($services as $row) {
+            Service::updateOrCreate(
                 ['name' => $row['name']],
-                $row + ['sort_order' => $i, 'is_active' => true]
+                $row + ['is_active' => true]
             );
-
-            foreach ($options as $opt) {
-                $service->options()->updateOrCreate(['name' => $opt['name']], $opt);
-            }
         }
     }
 }

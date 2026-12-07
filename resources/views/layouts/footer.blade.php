@@ -20,10 +20,10 @@
             <div class="flex flex-col sm:flex-row sm:items-center gap-5 lg:gap-8">
                 <nav aria-label="Navigasi Footer" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-[#6A5A56]">
                     <a href="{{ url('/') }}" class="hover:text-[#8E6196] transition-colors">Beranda</a>
-                    <a href="#promo" class="hover:text-[#8E6196] transition-colors">Promo</a>
-                    <a href="#layanan" class="hover:text-[#8E6196] transition-colors">Layanan</a>
-                    <a href="#testimoni" class="hover:text-[#8E6196] transition-colors">Testimoni</a>
-                    <a href="#kontak" class="hover:text-[#8E6196] transition-colors">Lokasi</a>
+                    <a href="{{ request()->is('/') ? '#promo' : url('/#promo') }}" class="hover:text-[#8E6196] transition-colors">Promo</a>
+                    <a href="{{ route('layanan') }}" class="hover:text-[#8E6196] transition-colors">Layanan</a>
+                    <a href="{{ request()->is('/') ? '#testimoni' : url('/#testimoni') }}" class="hover:text-[#8E6196] transition-colors">Testimoni</a>
+                    <a href="{{ request()->is('/') ? '#kontak' : url('/#kontak') }}" class="hover:text-[#8E6196] transition-colors">Lokasi</a>
                 </nav>
 
                 <div class="flex items-center gap-2">

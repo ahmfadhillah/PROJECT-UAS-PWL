@@ -17,23 +17,29 @@
                 <li>
                     <a
                         href="{{ url('/') }}"
-                        class="relative inline-block py-1 font-semibold text-[#3B2D2A] after:content-[''] after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-1.5 after:w-1.5 after:h-1.5 after:rounded-full after:bg-[#C8A2C9]"
+                        class="py-1 transition-colors {{ request()->is('/') ? "relative inline-block font-semibold text-[#3B2D2A] after:content-[''] after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-1.5 after:w-1.5 after:h-1.5 after:rounded-full after:bg-[#C8A2C9]" : 'hover:text-[#3B2D2A]' }}"
                     >
                         Beranda
                     </a>
                 </li>
                 <li>
-                    <a href="#katalog" class="py-1 hover:text-[#3B2D2A] transition-colors">
+                    <a
+                        href="{{ route('catalog.index') }}"
+                        class="py-1 transition-colors {{ request()->routeIs('catalog.*') ? "relative inline-block font-semibold text-[#3B2D2A] after:content-[''] after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-1.5 after:w-1.5 after:h-1.5 after:rounded-full after:bg-[#C8A2C9]" : 'hover:text-[#3B2D2A]' }}"
+                    >
                         Katalog Produk
                     </a>
                 </li>
                 <li>
-                    <a href="#layanan" class="py-1 hover:text-[#3B2D2A] transition-colors">
+                    <a
+                        href="{{ route('layanan') }}"
+                        class="py-1 transition-colors {{ request()->routeIs('layanan', 'booking.create') ? "relative inline-block font-semibold text-[#3B2D2A] after:content-[''] after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-1.5 after:w-1.5 after:h-1.5 after:rounded-full after:bg-[#C8A2C9]" : 'hover:text-[#3B2D2A]' }}"
+                    >
                         Layanan
                     </a>
                 </li>
                 <li>
-                    <a href="#kontak" class="py-1 hover:text-[#3B2D2A] transition-colors">
+                    <a href="{{ request()->is('/') ? '#kontak' : url('/#kontak') }}" class="py-1 hover:text-[#3B2D2A] transition-colors">
                         Kontak
                     </a>
                 </li>
@@ -92,10 +98,10 @@
                     tabindex="0"
                     class="menu menu-sm dropdown-content bg-white border border-[#EFE3F0] rounded-2xl z-40 mt-3 w-56 p-3 shadow-lg text-[#3B2D2A] gap-1"
                 >
-                    <li><a href="{{ url('/') }}" class="font-semibold bg-[#F1E6F2]/70 rounded-xl">Beranda</a></li>
-                    <li><a href="#katalog" class="rounded-xl hover:bg-[#F1E6F2]/60">Katalog Produk</a></li>
-                    <li><a href="#layanan" class="rounded-xl hover:bg-[#F1E6F2]/60">Layanan</a></li>
-                    <li><a href="#kontak" class="rounded-xl hover:bg-[#F1E6F2]/60">Kontak</a></li>
+                    <li><a href="{{ url('/') }}" class="rounded-xl {{ request()->is('/') ? 'font-semibold bg-[#F1E6F2]/70' : 'hover:bg-[#F1E6F2]/60' }}">Beranda</a></li>
+                    <li><a href="{{ route('catalog.index') }}" class="rounded-xl {{ request()->routeIs('catalog.*') ? 'font-semibold bg-[#F1E6F2]/70' : 'hover:bg-[#F1E6F2]/60' }}">Katalog Produk</a></li>
+                    <li><a href="{{ route('layanan') }}" class="rounded-xl {{ request()->routeIs('layanan', 'booking.create') ? 'font-semibold bg-[#F1E6F2]/70' : 'hover:bg-[#F1E6F2]/60' }}">Layanan</a></li>
+                    <li><a href="{{ request()->is('/') ? '#kontak' : url('/#kontak') }}" class="rounded-xl hover:bg-[#F1E6F2]/60">Kontak</a></li>
                     @guest
                         <li class="pt-2 mt-1 border-t border-[#EFE3F0]">
                             <a href="{{ route('register') }}" class="btn btn-sm rounded-full border-none bg-[#8E6196] text-white justify-center">
