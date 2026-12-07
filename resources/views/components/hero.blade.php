@@ -4,13 +4,17 @@
 
             {{-- Kolom Kiri: Copy, CTA, & 4 Layanan Utama --}}
             <div class="lg:col-span-6 space-y-4 lg:space-y-5 relative z-10">
-                {{-- Pill Info Jam Buka --}}
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F1E6F2] text-[#5B3E63] text-xs sm:text-sm font-medium">
-                    <svg class="w-4 h-4 shrink-0 text-[#8E6196]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="9" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+                {{-- Pill Nama Brand --}}
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F1E6F2] text-[#5B3E63] text-xs sm:text-sm font-medium">
+                    <svg class="w-4 h-4 shrink-0 text-[#8E6196]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <circle cx="7.5" cy="9" r="2" />
+                        <circle cx="12" cy="6.5" r="2" />
+                        <circle cx="16.5" cy="9" r="2" />
+                        <path d="M12 11c-2.6 0-5 2-5 4.5 0 1.6 1.2 2.5 2.7 2.5 1 0 1.7-.4 2.3-.4s1.3.4 2.3.4c1.5 0 2.7-.9 2.7-2.5 0-2.5-2.4-4.5-5-4.5z" />
                     </svg>
-                    <span>Jam Buka &bull; 08.00 &ndash; 21.00</span>
+                    <span class="font-bold text-[#3B2D2A]">Coco Petshop</span>
+                    <span class="text-[#9A679E]">&bull;</span>
+                    <span>Kediri</span>
                 </div>
 
                 {{-- Headline & Subteks --}}

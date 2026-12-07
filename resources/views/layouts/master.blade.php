@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="id" data-theme="light" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
@@ -33,6 +33,8 @@
     <main>
         @yield('content')
     </main>
+
+    @include('layouts.footer')
 </body>
 
 </html>
