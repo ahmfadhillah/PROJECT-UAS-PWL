@@ -12,15 +12,15 @@
         <input id="admin-drawer" type="checkbox" class="drawer-toggle">
 
         {{-- Konten --}}
-        <div class="drawer-content flex flex-col">
-            <div class="navbar bg-base-100 shadow-sm px-6 lg:hidden">
+        <div class="drawer-content flex min-w-0 flex-col">
+            <div class="navbar bg-base-100 shadow-sm px-4 sm:px-6 lg:hidden">
                 <div class="flex-none lg:hidden">
                     <label for="admin-drawer" class="btn btn-square btn-ghost">☰</label>
                 </div>
-                <h1 class="flex-1 text-2xl font-bold">@yield('title')</h1>
+                <h1 class="flex-1 text-xl font-bold sm:text-2xl">@yield('title')</h1>
             </div>
 
-            <main class="p-6 lg:p-8">
+            <main class="min-w-0 p-4 sm:p-6 lg:p-8">
                 @if (session('success'))
                     <div id="flash-success" role="alert"
                          class="alert alert-success mb-6 text-base shadow-sm transition-opacity duration-500">
@@ -46,7 +46,7 @@
         </div>
 
         {{-- Sidebar --}}
-        <div class="drawer-side">
+        <div class="drawer-side z-40">
             <label for="admin-drawer" class="drawer-overlay"></label>
             <aside class="flex min-h-full w-64 flex-col bg-neutral text-neutral-content">
                 {{-- Logo --}}

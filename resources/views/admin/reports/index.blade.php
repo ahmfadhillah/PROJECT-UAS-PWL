@@ -35,8 +35,8 @@
 
     {{-- Judul untuk layar --}}
     <div class="mb-5 print:hidden">
-        <h2 class="text-4xl font-bold text-neutral">Laporan Booking</h2>
-        <p class="mt-1 text-xl opacity-70">Rekap booking dan omzet per periode</p>
+        <h2 class="text-2xl font-bold text-neutral sm:text-4xl">Laporan Booking</h2>
+        <p class="mt-0.5 text-base opacity-70 sm:mt-1 sm:text-xl">Rekap booking dan omzet per periode</p>
     </div>
 
     {{-- Judul untuk kertas (hanya muncul saat dicetak) --}}
