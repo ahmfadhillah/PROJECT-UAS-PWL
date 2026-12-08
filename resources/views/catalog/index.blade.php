@@ -80,7 +80,9 @@
                         </a>
 
                         @foreach ($categories as $category)
-                            @php($isSelected = $activeCategory?->id === $category->id)
+                            @php
+                                $isSelected = $activeCategory && $activeCategory->id === $category->id;
+                            @endphp
                             <a
                                 href="{{ route('catalog.index', array_filter(['kategori' => $category->slug, 'q' => request('q')])) }}"
                                 class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition {{ $isSelected ? 'bg-[#8E6196] text-white shadow-xs' : 'bg-white/90 text-[#5B4B47] border border-[#E6D5EA] hover:border-[#8E6196]' }}"

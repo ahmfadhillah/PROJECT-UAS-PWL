@@ -27,7 +27,7 @@ class ProductController extends Controller
         $data = $this->validated($request);
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('products', 'public');
+            $data['image'] = $this->storeImage($request);
         }
 
         Product::create($data);
@@ -47,10 +47,8 @@ class ProductController extends Controller
         $data = $this->validated($request);
 
         if ($request->hasFile('image')) {
-            if ($product->image) {
-                Storage::disk('public')->delete($product->image);
-            }
-            $data['image'] = $request->file('image')->store('products', 'public');
+            $this->deleteImage($product->image);
+            $data['image'] = $this->storeImage($request);
         }
 
         $product->update($data);
@@ -61,13 +59,44 @@ class ProductController extends Controller
 
     public function destroy(Product $product)
     {
-        if ($product->image) {
-            Storage::disk('public')->delete($product->image);
-        }
+        $this->deleteImage($product->image);
         $product->delete();
 
         return redirect()->route('admin.products.index')
             ->with('success', 'Produk berhasil dihapus.');
+    }
+
+    /**
+     * Simpan gambar langsung ke public/storage/products agar tetap berfungsi
+     * meskipun config cache lama di hosting masih menunjuk ke storage/app/public.
+     */
+    private function storeImage(Request $request): string
+    {
+        $file = $request->file('image');
+        $directory = public_path('storage/products');
+
+        if (! is_dir($directory)) {
+            mkdir($directory, 0755, true);
+        }
+
+        $filename = $file->hashName();
+        $file->move($directory, $filename);
+
+        return 'products/' . $filename;
+    }
+
+    private function deleteImage(?string $path): void
+    {
+        if (! $path) {
+            return;
+        }
+
+        $fullPath = public_path('storage/' . ltrim($path, '/'));
+        if (is_file($fullPath)) {
+            @unlink($fullPath);
+        }
+
+        Storage::disk('public')->delete($path);
     }
 
     private function validated(Request $request): array
