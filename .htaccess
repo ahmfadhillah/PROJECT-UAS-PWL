@@ -1,0 +1,22 @@
+<IfModule mod_negotiation.c>
+    Options -MultiViews -Indexes
+</IfModule>
+
+# Blokir akses langsung ke dotfiles (.env, .git, dll.) dan file konfigurasi proyek
+<FilesMatch "^(\.|artisan$|composer\.(json|lock)$|package(-lock)?\.json$|phpunit\.xml$|vite\.config\.js$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Hilangkan /public dari URL jika diakses langsung oleh pengunjung
+    RewriteCond %{THE_REQUEST} \s/+public/([^\s?]*) [NC]
+    RewriteRule ^ /%1 [R=301,L]
+
+    # Arahkan seluruh trafik secara internal ke folder public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+</IfModule>
